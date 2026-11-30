@@ -1,0 +1,43 @@
+import report from '../public/capturas/catalogo.json';
+
+export type MediaKey = 'desktop' | 'mobile' | 'full' | 'video';
+export type Media = Partial<Record<MediaKey,string>>;
+export type Project = {
+  slug:string;name:string;url:string;segment:string;categories:string[];description:string;
+  concept:string;identity:string;features:string[];kind:'demo'|'client'|'unspecified';
+  featured:boolean;published:boolean;archived:boolean;position:number;embeddable:boolean;
+  media:Media;media_paths:Media;availability:'captured'|'protected'|'unavailable';
+};
+export const projectTypes = {demo:'Demonstração',client:'Projeto contratado',unspecified:'Projeto de portfólio'};
+const copy = [
+  ['vivant-odontologia','Vivant Odontologia','https://vivant-odontologia.vercel.app/','Saúde e Odontologia',['Odontologia','Saúde e Clínicas'],'Uma experiência digital voltada à odontologia, combinando identidade visual, apresentação institucional e facilidade de contato.','vivant'],
+  ['clinica-prosperity','Clínica Prosperity','https://clinica-prosperity.vercel.app/','Saúde e Clínicas',['Saúde e Clínicas'],'Uma proposta digital para clínicas que desejam fortalecer sua presença online e apresentar seus serviços de maneira moderna e profissional.','prosperity'],
+  ['conexa-odontologia','Conexa Odontologia','https://conexa-odontologia.vercel.app/','Saúde e Odontologia',['Odontologia','Saúde e Clínicas'],'Uma experiência digital desenvolvida para aproximar pacientes da clínica, apresentar seus diferenciais e facilitar o contato.','conexa'],
+  ['mtm-advocacia','MTM Advocacia','https://mtm-advocacia.vercel.app/','Advocacia',['Advocacia'],'Um projeto institucional com identidade sofisticada, estética premium e apresentação das áreas de atuação do escritório.','mtm'],
+  ['arquitetura-engenharia','Arquitetura & Engenharia','https://arquitetura-engenharia.vercel.app/','Arquitetura e Engenharia',['Arquitetura e Engenharia'],'Uma experiência visual desenvolvida para valorizar projetos, conceitos arquitetônicos, processos criativos e soluções de engenharia.','arquitetura'],
+  ['sorrisokids-family','SorrisoKids Family','https://family-kids-2q7ke5vzy-axyron.vercel.app/','Odontopediatria',['Odontologia'],'Uma experiência digital temática de super-heróis, com linguagem lúdica e comunicação acolhedora para toda a família.','sorrisokids'],
+  ['energia-solar','Energia Solar','https://energia-solar-gules.vercel.app/','Energia Renovável',['Energia Solar'],'Uma proposta digital interativa voltada à apresentação da energia solar, economia e soluções sustentáveis.','solar'],
+] as const;
+type Report = Record<string,{availability:Project['availability'];identity?:string;features?:string[];embeddable?:boolean}>;
+export const initialProjects:Project[] = copy.map(([slug,name,url,segment,categories,description,asset],index)=>{
+  const capture=(report as Report)[asset];
+  const availability=capture?.availability||(asset==='sorrisokids'?'protected':'unavailable');
+  return {
+    slug,name,url,segment,categories:[...categories],description,
+    concept:description,identity:capture?.identity||'',features:capture?.features||[],
+    kind:asset==='sorrisokids'||asset==='conexa'?'demo':'unspecified',featured:[0,3,4].includes(index),published:true,archived:false,
+    position:index+1,embeddable:capture?.embeddable||false,availability,media_paths:{},
+    media:availability==='captured'?Object.fromEntries(['desktop','mobile','full'].map(key=>[key,'/capturas/'+asset+'/'+key+'.webp'])):{},
+  };
+});
+export function secureUrl(raw:string){
+  try {const url=new URL(raw);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}
+  catch {return '';}
+}
+export const categoriesFrom = (projects:Project[]) => [...new Set(projects.flatMap(project=>project.categories))];
+export const commercialNumber=(process.env.NEXT_PUBLIC_AXYRON_WHATSAPP||'').replace(/\D/g,'');
+const message='Olá! Conheci o portfólio da AXYRON e gostaria de solicitar uma demonstração de site personalizada para minha empresa.';
+export const commercialMessage=(name?:string)=>message+(name?' O projeto '+name+' chamou minha atenção.':'');
+export function whatsappLink(name?:string){
+  return /^\d{10,15}$/.test(commercialNumber)?'https://wa.me/'+commercialNumber+'?text='+encodeURIComponent(commercialMessage(name)):'';
+}
