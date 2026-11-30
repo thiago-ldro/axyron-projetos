@@ -18,4 +18,4 @@ Convide a pessoa responsável pelo Supabase Auth e configure o redirecionamento 
 
 ## Capturas
 
-O catálogo inicial inclui capturas desktop 1440 × 900, mobile 390 × 844 e página completa em WebP dos seis sites públicos. A página completa tem 1100 px de largura para reduzir o peso. SorrisoKids Family usa um cartão de acesso restrito até que as imagens sejam cadastradas no painel.
+O catálogo inicial inclui capturas desktop 1440 × 900, mobile 390 × 844 e página completa em WebP dos sete sites públicos. A página completa tem 1100 px de largura para reduzir o peso.

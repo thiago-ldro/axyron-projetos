@@ -21,7 +21,7 @@ const copy = [
 type Report = Record<string,{availability:Project['availability'];identity?:string;features?:string[];embeddable?:boolean}>;
 export const initialProjects:Project[] = copy.map(([slug,name,url,segment,categories,description,asset],index)=>{
   const capture=(report as Report)[asset];
-  const availability=capture?.availability||(asset==='sorrisokids'?'protected':'unavailable');
+  const availability=capture?.availability||'unavailable';
   return {
     slug,name,url,segment,categories:[...categories],description,
     concept:description,identity:capture?.identity||'',features:capture?.features||[],
