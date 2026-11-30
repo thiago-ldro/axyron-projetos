@@ -114,14 +114,14 @@ h3{font-size:clamp(1.65rem,3.3vw,3.15rem)}
   isolation:isolate;max-width:100%;box-shadow:0 0 .7rem #367bff43,inset 0 0 .6rem #7bb4ff22;
   &:not(:where(.card-preview)){position:relative}
   &::before{
-    content:"";position:absolute;inset:-3px;padding:2px;border-radius:inherit;pointer-events:none;opacity:.58;
+    content:"";position:absolute;inset:-3px;padding:2px;border-radius:inherit;pointer-events:none;opacity:.82;
     background:conic-gradient(from var(--energy-angle,15deg),#4d9bff0a 0deg,#4d9bff0a 210deg,#3b7cff 273deg,#82d1ff 302deg,#e8faff 310deg,#48a9ff 316deg,#285fff 323deg,#85d9ff 330deg,#4d9bff0a 353deg);
     mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
   }
   &:is(:hover,:focus-visible){box-shadow:0 0 1.4rem #448bff80,inset 0 0 .8rem #8fc9ff55}
-  &:is(:hover,:focus-visible,.hero .button,.detail-hero .button,.cta .button)::before{opacity:1}
+  &:is(:hover,:focus-visible)::before{opacity:1}
   @media(prefers-reduced-motion:no-preference){
-    &:is(:hover,:focus-visible,.hero .button,.detail-hero .button,.cta .button)::before{animation:energy-sweep 3.2s linear infinite}
+    &::before{animation:energy-sweep 3.2s linear infinite}
   }
 }
 @keyframes energy-sweep{to{--energy-angle:375deg}}
