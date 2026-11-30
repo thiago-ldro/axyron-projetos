@@ -38,7 +38,7 @@ function Viewer({project,onClose}:{project:Project;onClose:()=>void}){
     ['desktop','Desktop',!!project.media.desktop],['mobile','Mobile',!!project.media.mobile],
     ['full','Página completa',!!project.media.full],['video','Vídeo',!!project.media.video],['live','Ao vivo',project.embeddable&&!!secureUrl(project.url)],
   ] as const;
-  return <dialog ref={dialog} className="viewer" onClose={onClose} aria-label={'Visualização de '+project.name}>
+  return <dialog ref={dialog} className="viewer" onClose={event=>{if(event.target===event.currentTarget)onClose();}} aria-label={'Visualização de '+project.name}>
     <header className="viewer-top"><div><strong>{project.name}</strong><small>{project.url}</small></div><button type="button" className="button secondary" onClick={()=>dialog.current?.close()} autoFocus>Fechar <span aria-hidden="true">×</span></button></header>
     <div className="viewer-tools"><div className="tabs" aria-label="Modo de visualização">{choices.filter(x=>x[2]).map(([key,label])=><button key={key} type="button" aria-pressed={mode===key} onClick={()=>{setMode(key);scrollBox.current?.scrollTo(0,0);}}>{label}</button>)}</div><div className="actions"><Visit project={project}/><Inquiry project={project}>Quero um projeto semelhante</Inquiry></div></div>
     <div className={'viewer-scroll mode-'+mode} ref={scrollBox}>
