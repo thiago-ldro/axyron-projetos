@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {categoriesFrom,type Project} from '../lib/projects';
 import {Devices,Inquiry} from './portfolio';
-import {ResultsBar} from './results-bar';
 
 export function Hero({projects}:{projects:Project[]}){
   const visuals=projects.filter(p=>p.media.desktop);
@@ -23,5 +22,5 @@ export function Services(){
     <ul>{differences.map(item=><li key={item}><span aria-hidden="true">+</span>{item}</li>)}</ul></div></section>;
 }
 export function CTA(){
-  return <><ResultsBar/><section className="section cta" id="contato"><div className="shell"><p className="eyebrow">DEMONSTRAÇÃO PERSONALIZADA</p><h2>Imagine sua empresa com um site assim.</h2><p>Solicite uma demonstração personalizada e descubra o que podemos desenvolver para a presença digital do seu negócio.</p><Inquiry className="button primary energy">Quero uma demonstração sem compromisso</Inquiry></div></section></>;
+  return <section className="section cta" id="contato"><div className="shell"><p className="eyebrow">DEMONSTRAÇÃO PERSONALIZADA</p><h2>Imagine sua empresa com um site assim.</h2><p>Solicite uma demonstração personalizada e descubra o que podemos desenvolver para a presença digital do seu negócio.</p><Inquiry>Quero uma demonstração sem compromisso</Inquiry></div></section>;
 }

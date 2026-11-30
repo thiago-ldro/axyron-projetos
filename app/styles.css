@@ -108,14 +108,22 @@ h3{font-size:clamp(1.65rem,3.3vw,3.15rem)}
   .result-value{font-size:clamp(1.65rem,6vw,2.7rem)}
 }
 @property --energy-angle{syntax:'<angle>';initial-value:15deg;inherits:false}
-.button.primary.energy{position:relative;isolation:isolate;max-width:100%;background:linear-gradient(140deg,#316aea,#1d4397);border-color:#7cb1ff;box-shadow:0 0 1.5rem #367bff70,inset 0 0 1rem #7bb4ff40}
-.button.primary.energy:is(:hover,:focus-visible){background:#2552bb;box-shadow:0 0 2.25rem #448bff97,inset 0 0 1rem #8fc9ff60}
-.energy::before{
-  content:"";position:absolute;inset:-3px;padding:2px;border-radius:.7rem;pointer-events:none;
-  background:conic-gradient(from var(--energy-angle),#4d9bff0a 0deg,#4d9bff0a 210deg,#3b7cff 273deg,#82d1ff 302deg,#e8faff 310deg,#48a9ff 316deg,#285fff 323deg,#85d9ff 330deg,#4d9bff0a 353deg);
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+.public-site .button.primary:not(:where(dialog *)){background:linear-gradient(140deg,#316aea,#1d4397);border-color:#7cb1ff}
+.public-site .button.primary:is(:hover,:focus-visible):not(:where(dialog *)){background:#2552bb}
+:where(.public-site,.header) :is(.button,.filters button,.tabs button):not(:where(dialog *)){
+  isolation:isolate;max-width:100%;box-shadow:0 0 .7rem #367bff43,inset 0 0 .6rem #7bb4ff22;
+  &:not(:where(.card-preview)){position:relative}
+  &::before{
+    content:"";position:absolute;inset:-3px;padding:2px;border-radius:inherit;pointer-events:none;opacity:.58;
+    background:conic-gradient(from var(--energy-angle,15deg),#4d9bff0a 0deg,#4d9bff0a 210deg,#3b7cff 273deg,#82d1ff 302deg,#e8faff 310deg,#48a9ff 316deg,#285fff 323deg,#85d9ff 330deg,#4d9bff0a 353deg);
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+  }
+  &:is(:hover,:focus-visible){box-shadow:0 0 1.4rem #448bff80,inset 0 0 .8rem #8fc9ff55}
+  &:is(:hover,:focus-visible,.hero .button,.detail-hero .button,.cta .button)::before{opacity:1}
+  @media(prefers-reduced-motion:no-preference){
+    &:is(:hover,:focus-visible,.hero .button,.detail-hero .button,.cta .button)::before{animation:energy-sweep 3.2s linear infinite}
+  }
 }
-@media(prefers-reduced-motion:no-preference){.energy::before{animation:energy-sweep 3.2s linear infinite}}
 @keyframes energy-sweep{to{--energy-angle:375deg}}
 footer{border-top:1px solid var(--edge);background:#080a10;color:var(--muted)}
 .footer{min-height:8rem;display:flex;align-items:center;justify-content:space-between;gap:1.1rem;font-size:.86rem}.footer .brand{color:var(--paper)}.footer>div{display:flex;flex-wrap:wrap;gap:1rem}.footer a:hover{color:#fff}
