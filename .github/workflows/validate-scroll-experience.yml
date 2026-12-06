@@ -1,0 +1,55 @@
+name: Validate scroll experience
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'components/digital-immersion.tsx'
+      - '.github/workflows/validate-scroll-experience.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm ci
+      - run: npm run build
+      - name: Verify scroll effects
+        run: |
+          npm install --prefix "$RUNNER_TEMP/scroll-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/scroll-test/node_modules/.bin/playwright" install --with-deps chromium
+          npm run start -- --port 3000 > /tmp/axyron-scroll.log 2>&1 &
+          for i in $(seq 1 35); do if curl -fsS http://localhost:3000/ >/dev/null; then break; fi; sleep 1; done
+          cat > "$RUNNER_TEMP/scroll-test/test.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const width of [393,1440]){
+                const page=await browser.newPage({viewport:{width,height:852}});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
+                const position=await page.locator('.immersion-gate').evaluate(e=>e.getBoundingClientRect().top+scrollY);
+                await page.evaluate(y=>window.scrollTo({top:Math.max(0,y-innerHeight*.65),behavior:'instant'}),position);
+                await page.waitForFunction(()=>document.querySelector('.digital-immersion')?.dataset.motionReady==='true');
+                const a=await page.locator('.digital-immersion').evaluate(e=>e.style.getPropertyValue('--portal-scale'));
+                await page.evaluate(y=>window.scrollTo({top:y+80,behavior:'instant'}),position);
+                await page.waitForFunction(old=>document.querySelector('.digital-immersion').style.getPropertyValue('--portal-scale')!==old,a);
+                const b=await page.locator('.digital-immersion').evaluate(e=>e.style.getPropertyValue('--portal-scale'));
+                const zoom=await page.locator('.digital-immersion').evaluate(e=>e.style.getPropertyValue('--zoom-scale'));
+                if(!(Number(b)>Number(a))||!zoom)throw Error('Scroll progress failed');
+                const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+                if(overflow||errors.length)throw Error('Viewport issue '+width+' '+errors.join('; '));
+                await page.emulateMedia({reducedMotion:'reduce'});
+                await page.waitForFunction(()=>!document.querySelector('.digital-immersion').dataset.motionReady);
+                const transform=await page.locator('.featured-showcase .hero-visual').evaluate(e=>getComputedStyle(e).transform);
+                if(transform!=='none')throw Error('Reduced motion failed');
+                console.log('PASS',width,'portal',a,'->',b,'zoom',zoom,'reduced motion',transform);
+                await page.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/scroll-test/test.cjs"

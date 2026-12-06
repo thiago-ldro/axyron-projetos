@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {categoriesFrom,type Project} from '../lib/projects';
 import {Devices,Inquiry} from './portfolio';
+import {DigitalImmersion} from './digital-immersion';
 
 export function Hero({projects}:{projects:Project[]}){
   const visuals=projects.filter(p=>p.media.desktop);
@@ -11,7 +12,7 @@ export function Hero({projects}:{projects:Project[]}){
     <p>Estratégia, design e tecnologia para transformar negócios e gerar oportunidades.</p>
     <div className="actions hero-actions hero-actions-compact"><Link className="button primary" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></Link><Inquiry className="button secondary">Quero um projeto exclusivo</Inquiry></div></div>
 
-  </div><div className="shell hero-foot"><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span><Link href="#trabalhos">Desça para explorar <span aria-hidden="true">↓</span></Link></div></section>{first&&<section className="featured-showcase" aria-label="Projeto em destaque"><div className="shell"><p className="eyebrow"><i/> PROJETO INTERNACIONAL EM DESTAQUE</p>    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/>{first.slug==='right-builder'&&<div className="hero-international"><span aria-hidden="true">🇬🇧</span><div><strong>Right Builder Co.</strong><small>Projeto internacional · Reino Unido</small></div></div>}</div>}</div></div></section>}</>;
+  </div><div className="shell hero-foot"><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span><Link href="#trabalhos">Desça para explorar <span aria-hidden="true">↓</span></Link></div></section>{first&&<DigitalImmersion><section className="featured-showcase" aria-label="Projeto em destaque"><div className="shell"><p className="eyebrow"><i/> PROJETO INTERNACIONAL EM DESTAQUE</p>    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/>{first.slug==='right-builder'&&<div className="hero-international"><span aria-hidden="true">🇬🇧</span><div><strong>Right Builder Co.</strong><small>Projeto internacional · Reino Unido</small></div></div>}</div>}</div></div></section></DigitalImmersion>}</>;
 }
 export function Indicators({projects}:{projects:Project[]}){
   return <dl className="shell indicators"><div><dd>{String(projects.length).padStart(2,'0')}</dd><dt>Projetos no portfólio</dt></div><div><dd>{String(categoriesFrom(projects).length).padStart(2,'0')}</dd><dt>Segmentos representados</dt></div><div><dd>Design</dd><dt>Experiência responsiva</dt></div><div><dd>Dev</dd><dt>Desenvolvimento personalizado</dt></div></dl>;
