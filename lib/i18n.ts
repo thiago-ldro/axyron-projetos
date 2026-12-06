@@ -2,6 +2,7 @@ export type Locale='pt-BR'|'en-GB'|'es-ES';
 export const locales=['pt-BR','en-GB','es-ES'] as const;
 export const isLocale=(v:unknown):v is Locale=>typeof v==='string'&&(locales as readonly string[]).includes(v);
 const translations:Record<string,[string,string]>={
+  "Captura completa de ": ["Full page screenshot of ","Captura completa de "],
   "Pular para o conteúdo": [
     "Skip to content",
     "Saltar al contenido"

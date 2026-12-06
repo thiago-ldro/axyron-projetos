@@ -14,7 +14,7 @@ export default async function Home(){
  return <div className="public-site"><CountryMarquee/><Hero projects={projects}/><ResultsBar/>
    <section className="section" id="trabalhos" aria-labelledby="portfolio-title">
      <div className="shell">
-       <div className="section-heading"><h2 id="portfolio-title"> {t(locale,"Portfólio completo.")} </h2></div>
+       <div className="section-heading"><h2 id="portfolio-title">{t(locale,"Portfólio completo.")}</h2></div>
        <Gallery projects={projects} filters={false}/>
      </div>
    </section>

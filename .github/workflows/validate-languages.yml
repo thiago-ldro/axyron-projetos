@@ -1,0 +1,68 @@
+name: Validate multilingual portfolio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/i18n*.ts'
+      - 'components/language.tsx'
+      - 'app/layout.tsx'
+      - '.github/workflows/validate-languages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Verify location, preferences, translations and viewport
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lang-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/lang-test/node_modules/.bin/playwright" install --with-deps chromium
+          npm run start -- --port 3000 > /tmp/axyron-lang.log 2>&1 &
+          for i in $(seq 1 35); do if curl -fsS http://localhost:3000/ >/dev/null; then break; fi; sleep 1; done
+          cat > "$RUNNER_TEMP/lang-test/test.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const [country,lang,word] of [['BR','pt-BR','Criamos'],['GB','en-GB','We create'],['ES','es-ES','Creamos'],['MX','es-ES','Creamos'],['DE','en-GB','We create']]){
+                const ctx=await browser.newContext({viewport:{width:393,height:852},extraHTTPHeaders:{'x-vercel-ip-country':country,'accept-language':'en-GB'},reducedMotion:'reduce'});
+                const page=await ctx.newPage();
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
+                assert.equal(await page.locator('html').getAttribute('lang'),lang);
+                assert.equal((await page.locator('.hero-words span').first().innerText()).trim(),word);
+                assert.equal(await page.locator('.language-choice[aria-pressed=true]').getAttribute('lang'),lang);
+                assert.equal(await page.locator('.project-card').count(),8);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                assert.equal(errors.length,0,errors.join('; '));
+                console.log('PASS country',country,lang);
+                if(country==='BR'){
+                  await Promise.all([page.waitForNavigation({waitUntil:'networkidle'}),page.getByRole('button',{name:'English',exact:true}).click()]);
+                  assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');
+                  await page.goto('http://localhost:3000/projetos/right-builder');
+                  assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');
+                  assert.ok((await page.locator('.detail-hero .lead').innerText()).includes('English-language website'));
+                  await Promise.all([page.waitForNavigation({waitUntil:'networkidle'}),page.getByRole('button',{name:'Español',exact:true}).click()]);
+                  assert.equal(await page.locator('html').getAttribute('lang'),'es-ES');
+                  assert.ok((await page.locator('.detail-hero .lead').innerText()).includes('Sitio web en inglés'));
+                  await page.reload({waitUntil:'networkidle'});
+                  assert.equal(await page.locator('html').getAttribute('lang'),'es-ES');
+                  console.log('PASS manual override, translation and persistence');
+                }
+                await ctx.close();
+              }
+              const page=await browser.newPage({extraHTTPHeaders:{'accept-language':'es-MX,pt-BR;q=0.5'}});
+              await page.goto('http://localhost:3000/');
+              assert.equal(await page.locator('html').getAttribute('lang'),'es-ES');
+              console.log('PASS browser fallback');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/lang-test/test.cjs"

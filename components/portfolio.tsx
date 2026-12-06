@@ -21,7 +21,7 @@ export function Inquiry({project,children,className='button primary'}:{project?:
   const feedback=useRef<HTMLParagraphElement>(null);
   const titleId=useId();
   if(link)return <a className={className} href={link} target="_blank" rel="noopener noreferrer" data-magnetic onClick={()=>track(project,'inquiry')}>{t(locale,children)}</a>;
-  return <><button type="button" className={className} data-magnetic onClick={()=>{track(project,'inquiry');ref.current?.showModal();}}>{t(locale,children)}</button><dialog className="copy-dialog" aria-labelledby={titleId} ref={ref}><h2 id={titleId}> {t(locale,"Solicitar demonstração")} </h2><p> {t(locale,"O número comercial aguarda configuração. A mensagem da solicitação está disponível para copiar.")} </p><textarea readOnly value={message} aria-label={t(locale,"Mensagem de solicitação")}/><div className="actions"><button className="button primary" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(message);if(feedback.current)feedback.current.textContent=t(locale,"Mensagem copiada.");}catch{if(feedback.current)feedback.current.textContent=t(locale,"Selecione e copie o texto da mensagem.");}}}> {t(locale,"Copiar mensagem")} </button><button className="button secondary" onClick={()=>ref.current?.close()}> {t(locale,"Fechar")} </button></div><p role="status" ref={feedback}/></dialog></>;
+  return <><button type="button" className={className} data-magnetic onClick={()=>{track(project,'inquiry');ref.current?.showModal();}}>{t(locale,children)}</button><dialog className="copy-dialog" aria-labelledby={titleId} ref={ref}><h2 id={titleId}>{t(locale,"Solicitar demonstração")}</h2><p>{t(locale,"O número comercial aguarda configuração. A mensagem da solicitação está disponível para copiar.")}</p><textarea readOnly value={message} aria-label={t(locale,"Mensagem de solicitação")}/><div className="actions"><button className="button primary" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(message);if(feedback.current)feedback.current.textContent=t(locale,"Mensagem copiada.");}catch{if(feedback.current)feedback.current.textContent=t(locale,"Selecione e copie o texto da mensagem.");}}}>{t(locale,"Copiar mensagem")}</button><button className="button secondary" onClick={()=>ref.current?.close()}>{t(locale,"Fechar")}</button></div><p role="status" ref={feedback}/></dialog></>;
 }
 export function Visit({project,label='Abrir site original',className='button secondary'}:{project:Project;label?:string;className?:string}){
   const locale=useLocale();
@@ -47,12 +47,12 @@ function Viewer({project,onClose}:{project:Project;onClose:()=>void}){
     ['full','Página completa',!!project.media.full],['video','Vídeo',!!project.media.video],['live','Ao vivo',project.embeddable&&!!secureUrl(project.url)],
   ] as const;
   return <dialog ref={dialog} className="viewer" onClose={event=>{if(event.target===event.currentTarget)onClose();}} aria-label={t(locale,'Visualização de ')+project.name}>
-    <header className="viewer-top"><div><strong>{project.name}</strong><small>{project.url}</small></div><button type="button" className="button secondary" onClick={()=>dialog.current?.close()} autoFocus> {t(locale,"Fechar")} <span aria-hidden="true">×</span></button></header>
-    <div className="viewer-tools"><div className="tabs" aria-label={t(locale,"Modo de visualização")}>{choices.filter(x=>x[2]).map(([key,label])=><button key={key} type="button" aria-pressed={mode===key} onClick={()=>{setMode(key);scrollBox.current?.scrollTo(0,0);}}>{t(locale,label)}</button>)}</div><div className="actions"><Visit project={project}/><Inquiry project={project}> {t(locale,"Quero um projeto semelhante")} </Inquiry></div></div>
+    <header className="viewer-top"><div><strong>{project.name}</strong><small>{project.url}</small></div><button type="button" className="button secondary" onClick={()=>dialog.current?.close()} autoFocus>{t(locale,"Fechar")}<span aria-hidden="true">×</span></button></header>
+    <div className="viewer-tools"><div className="tabs" aria-label={t(locale,"Modo de visualização")}>{choices.filter(x=>x[2]).map(([key,label])=><button key={key} type="button" aria-pressed={mode===key} onClick={()=>{setMode(key);scrollBox.current?.scrollTo(0,0);}}>{t(locale,label)}</button>)}</div><div className="actions"><Visit project={project}/><Inquiry project={project}>{t(locale,"Quero um projeto semelhante")}</Inquiry></div></div>
     <div className={'viewer-scroll mode-'+mode} ref={scrollBox}>
-      {mode==='live'?<><p> {t(locale,"Se o site bloquear a janela, selecione uma captura ou abra o site original.")} </p><iframe src={secureUrl(project.url)} title={'Site '+project.name} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer"/></>:
+      {mode==='live'?<><p>{t(locale,"Se o site bloquear a janela, selecione uma captura ou abra o site original.")}</p><iframe src={secureUrl(project.url)} title={'Site '+project.name} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer"/></>:
        mode==='video'&&project.media.video?<video controls playsInline preload="metadata" src={project.media.video}/>:
-       mode!=='video'&&project.media[mode]?<img src={project.media[mode]} alt={t(locale,mode==='mobile'?'Captura mobile de ':'Captura desktop de ')+project.name}/>:<Placeholder project={project}/>}
+       mode!=='video'&&project.media[mode]?<img src={project.media[mode]} alt={t(locale,mode==='mobile'?'Captura mobile de ':mode==='full'?'Captura completa de ':'Captura desktop de ')+project.name}/>:<Placeholder project={project}/>}
     </div>
   </dialog>;
 }
@@ -68,7 +68,7 @@ export function Gallery({projects,filters=true}:{projects:Project[];filters?:boo
   const visible=projects.filter(p=>category==='Todos'||p.categories.includes(category)).sort((a,b)=>Number(b.slug==='right-builder')-Number(a.slug==='right-builder'));
   return <>
     {filters&&<div className="filters" aria-label={t(locale,"Filtrar projetos")}>{categories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{t(locale,c)}</button>)}</div>}
-    {!visible.length&&<p className="muted"> {t(locale,"Nenhum projeto disponível nesta seleção.")} </p>}
+    {!visible.length&&<p className="muted">{t(locale,"Nenhum projeto disponível nesta seleção.")}</p>}
     <div className="project-grid" key={category}>{visible.map((p)=>{
       const international=p.categories.includes('Reino Unido');
       const spotlight=p.slug==='right-builder';
@@ -81,7 +81,7 @@ export function Gallery({projects,filters=true}:{projects:Project[];filters?:boo
           <PreviewButton project={p} className="button card-preview" label={t(locale,"Ver prévia")}/>
         </div>
         <div className="project-copy">{international&&<p className="international-kicker">{t(locale,spotlight?"PROJETO INTERNACIONAL EM DESTAQUE":"PROJETO INTERNACIONAL")}</p>}<div className="metadata"><span>{t(locale,p.segment)}</span><span>{t(locale,projectTypes[p.kind])}</span></div><h3><Link href={'/projetos/'+p.slug}>{international&&<span aria-hidden="true">🇬🇧 </span>}{t(locale,p.name)}</Link></h3><p>{t(locale,p.description)}</p>
-          <div className="actions"><Link className="button secondary" href={'/projetos/'+p.slug}> {t(locale,"Ver projeto")} </Link><Visit project={p} label={t(locale,"Visitar site")} className="text-link"/><Inquiry project={p} className="text-link"> {t(locale,"Solicitar semelhante")} </Inquiry></div>
+          <div className="actions"><Link className="button secondary" href={'/projetos/'+p.slug}>{t(locale,"Ver projeto")}</Link><Visit project={p} label={t(locale,"Visitar site")} className="text-link"/><Inquiry project={p} className="text-link">{t(locale,"Solicitar semelhante")}</Inquiry></div>
         </div>
       </article>;
     })}</div>
@@ -102,8 +102,8 @@ export function Showcase({projects}:{projects:Project[]}){
   const project=entries[frame];
   if(!project)return null;
   return <section ref={ref} className="showcase" aria-label={t(locale,"Exposição de projetos em desktop e mobile")}><div className="showcase-stage"><div className="shell">
-    <p className="eyebrow"> {t(locale,"DESKTOP E MOBILE")} </p>
-    <h2> {t(locale,"Design em movimento.")} </h2>
+    <p className="eyebrow">{t(locale,"DESKTOP E MOBILE")}</p>
+    <h2>{t(locale,"Design em movimento.")}</h2>
     <div className="showcase-devices" key={project.slug}><Devices project={project}/></div>
     <div className="showcase-controls"><p>{t(locale,project.name)}</p><div className="tabs" aria-label={t(locale,"Escolher projeto")}>{entries.map((x,i)=><button key={x.slug} type="button" aria-label={x.name} aria-pressed={i===frame} onClick={()=>setFrame(i)}>{String(i+1).padStart(2,'0')}</button>)}</div></div>
   </div></div></section>;
@@ -158,7 +158,7 @@ export function CountryMarquee(){
   const locale=useLocale();
   const [paused,setPaused]=useState(false);
   return <section className={'country-marquee'+(paused?' is-paused':'')} aria-label={t(locale,"Países atendidos pela AXYRON")}>
-    <div className="country-label"><span aria-hidden="true" className="country-signal"/> <span> {t(locale,"Presença global")} </span></div>
+    <div className="country-label"><span aria-hidden="true" className="country-signal"/> <span>{t(locale,"Presença global")}</span></div>
     <div className="country-window"><div className="country-track">
       {[0,1].map(copy=><ul key={copy} className="country-group" aria-hidden={copy===1?true:undefined}>{servedCountries.map(([name,flag])=><li key={name}><span>{t(locale,name)}</span><span className="country-flag" aria-hidden="true">{flag}</span><span className="country-separator" aria-hidden="true">•</span></li>)}</ul>)}
     </div></div>
