@@ -272,3 +272,21 @@ footer{border-top:1px solid var(--edge);background:#080a10;color:var(--muted)}
   .hero-centered .hero-copy h1 em,.hero-centered .hero-copy h1 em::after{animation:none!important}
   .hero-centered .hero-copy h1 em{filter:drop-shadow(0 0 4px #48b9ff80)}
 }
+
+/* Compact hero composition: maximize the two headlines and keep CTAs side by side. */
+.hero-centered .hero-copy{max-width:80rem}
+.hero-centered .hero-copy h1 em{font-size:7.75cqw;letter-spacing:-.065em}
+.hero-centered .hero-pretitle{font-size:5.9cqw;letter-spacing:-.05em;margin-bottom:.28em;white-space:nowrap}
+.hero-centered .hero-copy>p:not(.eyebrow){max-width:37rem;font-size:.94rem;line-height:1.55;margin:1.1rem auto 1.35rem}
+.hero-centered .hero-actions{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:.75rem}
+.hero-centered .hero-actions>.button{min-width:0;white-space:normal}
+@media(max-width:690px){
+  .hero.hero-centered{padding-block:2.1rem 1rem}
+  .hero-centered .hero-inner{width:calc(100% - 1rem);gap:1.25rem}
+  .hero-centered .hero-copy .eyebrow{margin-bottom:1rem}
+  .hero-centered .hero-copy h1 em{font-size:7.75cqw;letter-spacing:-.065em}
+  .hero-centered .hero-pretitle{font-size:5.9cqw;letter-spacing:-.05em;margin-bottom:.3em}
+  .hero-centered .hero-copy>p:not(.eyebrow){font-size:.83rem;line-height:1.55;max-width:34rem;margin:.95rem auto 1.15rem;padding-inline:.65rem}
+  .hero-centered .hero-actions{gap:.6rem;padding-inline:.45rem}
+  .hero-centered .hero-actions>.button{font-size:clamp(.67rem,2.9vw,.79rem);line-height:1.2;min-height:2.85rem;padding:.6rem .45rem;flex:1 1 0}
+}
