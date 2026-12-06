@@ -388,3 +388,17 @@ html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
  .hero-type-pause{width:1.5rem;height:1.5rem;font-size:.6rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-type-secondary .hero-type-text{animation:none!important}.hero-type-cursor,.hero-type-pause{display:none}}
+
+/* Refine headline proportions only, inspired by the provided reference.
+   Keep the existing paired typewriter, blue gradient, and reserved height. */
+.hero-stacked .hero-type-lines{gap:.08em;padding-bottom:.23em}
+.hero-stacked .hero-type-primary{font-family:Arial,Helvetica,sans-serif;font-size:clamp(2.45rem,7.1vw,6.65rem);font-weight:700;line-height:1.025;letter-spacing:-.048em;align-items:end}
+.hero-stacked .hero-type-primary :is(.hero-type-measure,.hero-type-live){width:100%;max-width:16ch;text-align:center;text-wrap:balance}
+.hero-stacked .hero-type-secondary{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(2.15rem,5.8vw,5.55rem);line-height:1.1;letter-spacing:-.05em;align-items:start}
+.hero-stacked .hero-type-secondary :is(.hero-type-measure,.hero-type-live){width:100%;max-width:100%;text-align:center;text-wrap:balance}
+@media(max-width:690px){
+ .hero-stacked .hero-type-lines{gap:.11em}
+ .hero-stacked .hero-type-primary{font-size:clamp(2rem,10vw,4.35rem);line-height:1.055;letter-spacing:-.045em}
+ .hero-stacked .hero-type-primary :is(.hero-type-measure,.hero-type-live){max-width:16ch}
+ .hero-stacked .hero-type-secondary{font-size:clamp(1.85rem,8.4vw,3.6rem);line-height:1.12;letter-spacing:-.035em}
+}
