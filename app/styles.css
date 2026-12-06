@@ -330,7 +330,7 @@ html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
 .floating-header .language-trigger{border-radius:999px;min-height:2.2rem;padding-inline:.55rem}
 .floating-header .pill-contact{border-radius:999px;min-height:2.65rem;padding:.55rem 1rem;flex:none}
 .floating-header .pill-contact.is-active{border-color:#87b6ff;color:#d4e9ff;box-shadow:0 0 15px #4f8cff44}
-.floating-header .pill-toggle,.floating-header .pill-mobile-contact{display:none}
+.floating-header .pill-toggle,.floating-header .pill-mobile-contact,.floating-header .pill-mobile-institutional{display:none}
 .floating-header .pill-institutional{font-size:.75rem;white-space:nowrap}
 #trabalhos,#solucoes,#contato{scroll-margin-top:6rem}
 @media(max-width:850px){
@@ -345,7 +345,7 @@ html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
  .floating-header .language-trigger{padding:.32rem .44rem;min-height:2rem}
  .floating-header .language-code{display:none}
 }
-@media(max-width:520px){
+@media(max-width:850px){
  .floating-header .floating-pill{min-height:3.5rem}
  .floating-header .pill-nav{display:flex;margin-left:auto;gap:.35rem}
  .floating-header .pill-toggle{display:grid;place-items:center;width:2.55rem;height:2.55rem;flex:none;border-radius:50%;border:1px solid #739dff40;background:#172945;color:#d2e5ff;cursor:pointer}
@@ -353,7 +353,7 @@ html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
  .floating-header.mobile-expanded .pill-links{display:flex}
  .floating-header .pill-links .pill-link{justify-content:flex-start;padding:.95rem 1rem;font-size:.86rem;border-radius:.65rem;min-height:2.75rem}
  .floating-header .pill-links .pill-link.is-active::after{left:auto;right:1rem;bottom:50%;width:5px;height:5px;border-radius:50%;transform:translateY(50%)}
- .floating-header.mobile-expanded .pill-links .pill-mobile-contact{display:flex}
+ .floating-header.mobile-expanded .pill-links .pill-mobile-contact,.floating-header.mobile-expanded .pill-links .pill-mobile-institutional{display:flex}
  .floating-header .language-options{right:-.1rem}
  #trabalhos,#solucoes,#contato{scroll-margin-top:5rem}
 }

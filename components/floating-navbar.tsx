@@ -54,9 +54,11 @@ export function FloatingNavbar({institutionalUrl}:{institutionalUrl:string}){
      {link('projects','Projetos',projectHref)}
      {link('solutions','Soluções',solutionsHref)}
      {link('contact','Contato',contactHref,'pill-mobile-contact')}
+     {institutionalUrl&&<a className="pill-link pill-mobile-institutional" href={institutionalUrl} onClick={()=>setExpanded(false)}>{t(locale,"Site institucional")}</a>}
     </div>
     <LanguageSelector/>
     {institutionalUrl&&<a className="pill-institutional" href={institutionalUrl}>{t(locale,"Site institucional")}</a>}
+    
    </nav>
    <Link className={'button secondary header-contact pill-contact'+(active==='contact'?' is-active':'')} href={contactHref} aria-current={active==='contact'?'location':undefined} onClick={()=>setActive('contact')}>{t(locale,"Contato")}</Link>
    <button ref={toggle} type="button" className="pill-toggle" aria-label={menuLabel} aria-controls="floating-navigation" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">{expanded?<path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>:<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>}</svg></button>
