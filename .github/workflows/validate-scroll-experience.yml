@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'components/digital-immersion.tsx'
+      - 'components/cinematic-*.tsx'
+      - 'app/cinematic.css'
       - '.github/workflows/validate-scroll-experience.yml'
   workflow_dispatch:
 permissions:
@@ -32,13 +33,19 @@ jobs:
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
                 if(await page.locator('.glass-logo-stage,.immersion-gate,.immersion-exit,.immersion-portal').count())throw Error('Removed transition remains');
-                await page.locator('.featured-showcase').scrollIntoViewIfNeeded();
-                await page.waitForFunction(()=>document.querySelector('.digital-immersion')?.dataset.motionReady==='true');
+                await page.locator('.cinema-carousel').scrollIntoViewIfNeeded();
+                const initial=await page.locator('.cinema-current h2').innerText();
+                await page.locator('.cinema-next').click();
+                if(initial===await page.locator('.cinema-current h2').innerText())throw Error('Carousel did not advance');
+                await page.locator('.cinema-story').scrollIntoViewIfNeeded();
+                await page.locator('.story-step').last().scrollIntoViewIfNeeded();
+                await page.evaluate(()=>window.scrollBy(0,200));
+                await page.waitForFunction(()=>Number(document.querySelector('.story-visual')?.getAttribute('data-stage'))>=3);
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)||errors.length)throw Error('Viewport issue '+width+' '+errors.join('; '));
                 await page.emulateMedia({reducedMotion:'reduce'});
-                await page.waitForFunction(()=>!document.querySelector('.digital-immersion').dataset.motionReady);
-                await page.waitForFunction(()=>getComputedStyle(document.querySelector('.featured-showcase .hero-visual')).transform==='none');
-                console.log('PASS',width,'transition removed, project zoom and reduced motion supported');
+                await page.waitForFunction(()=>getComputedStyle(document.querySelector('.cinema-ambient')).animationName==='none');
+                await page.waitForFunction(()=>document.querySelector('.story-visual')?.getAttribute('data-stage')==='4');
+                console.log('PASS',width,'carousel, scroll story, viewport, reduced motion');
                 await page.close();
               }
             }finally{await browser.close();}

@@ -10,6 +10,7 @@ import {siteUrl} from '../lib/site-url';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
+import './cinematic.css';
 
 export async function generateMetadata():Promise<Metadata>{const locale=await getLocale();return {
  title:{default:t(locale,"Portfólio AXYRON | Desenvolvimento de Sites e Experiências Digitais"),template:'%s | AXYRON'},

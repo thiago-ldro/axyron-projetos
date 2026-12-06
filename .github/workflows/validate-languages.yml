@@ -7,6 +7,11 @@ on:
       - 'components/language.tsx'
       - 'components/floating-navbar.tsx'
       - 'app/styles.css'
+      - 'app/cinematic.css'
+      - 'components/cinematic-*.tsx'
+      - 'lib/cinematic-content.ts'
+      - 'app/page.tsx'
+      - 'app/projetos/page.tsx'
       - 'app/layout.tsx'
       - '.github/workflows/validate-languages.yml'
   workflow_dispatch:
@@ -33,13 +38,13 @@ jobs:
           (async()=>{
             const browser=await chromium.launch();
             try{
-              for(const [country,lang,word] of [['BR','pt-BR','Criamos'],['GB','en-GB','We create'],['ES','es-ES','Creamos'],['MX','es-ES','Creamos'],['DE','en-GB','We create']]){
+              for(const [country,lang,word] of [['BR','pt-BR','Criamos experiências'],['GB','en-GB','We create extraordinary'],['ES','es-ES','Creamos experiencias'],['MX','es-ES','Creamos experiencias'],['DE','en-GB','We create extraordinary']]){
                 const ctx=await browser.newContext({viewport:{width:393,height:852},extraHTTPHeaders:{'x-vercel-ip-country':country,'accept-language':'en-GB'},reducedMotion:'reduce'});
                 const page=await ctx.newPage();
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
                 assert.equal(await page.locator('html').getAttribute('lang'),lang);
-                assert.equal((await page.locator('.hero-words span').first().innerText()).trim(),word);
+                assert.equal((await page.locator('.cinema-line-2').first().innerText()).trim(),word);
                 assert.equal(await page.locator('.header nav .language-choice[aria-pressed=true]').getAttribute('lang'),lang);
                 assert.equal(await page.locator('.language-strip').count(),0);
                 assert.equal(await page.locator('.floating-pill').count(),1);
@@ -49,7 +54,30 @@ jobs:
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
                 assert.equal(errors.length,0,errors.join('; '));
                 console.log('PASS country',country,lang);
+                assert.equal(await page.locator('.cinema-slide.center').count(),1);
+                assert.equal(await page.locator('.cinema-bars button').count(),8);
+                assert.equal(await page.locator('.cinema-step').count(),3);
+                assert.equal(await page.locator('.cinema-segmented button').count(),3);
+                assert.equal(await page.locator('.story-step').count(),5);
+                assert.equal(await page.locator('.glass-logo-stage').count(),0);
                 if(country==='BR'){
+                  const previous=await page.locator('.cinema-current h2').innerText();
+                  await page.locator('.cinema-next').click();
+                  assert.notEqual(await page.locator('.cinema-current h2').innerText(),previous);
+                  await page.locator('.cinema-prev').click();
+                  assert.equal(await page.locator('.cinema-current h2').innerText(),previous);
+                  await page.locator('.cinema-segmented button').nth(1).click();
+                  assert.equal(await page.locator('.cinema-demo').getAttribute('data-mode'),'1');
+                  await page.locator('.cinema-step').nth(2).click();
+                  assert.equal(await page.locator('.cinema-demo').getAttribute('data-step'),'2');
+                  assert.equal(await page.locator('.cinema-node.lit').count(),5);
+                  assert.equal(await page.locator('.demo-dashboard.demo-phase-2').count(),2);
+                  await page.locator('.cinema-segmented button').nth(2).click();
+                  await page.locator('.cinema-step').nth(2).click();
+                  assert.equal(await page.locator('.demo-notification.lit').count(),1);
+                  await page.locator('.cinema-demo-footer button').last().click();
+                  assert.equal(await page.locator('.cinema-demo').getAttribute('data-step'),'0');
+                  console.log('PASS carousel, solution tabs, steps, diagram and restart');
                   await page.locator('.pill-toggle').click();
                   await page.locator('.pill-links a[href="#solucoes"]').click();
                   await page.waitForFunction(()=>document.querySelector('.pill-links a[href="#solucoes"]')?.getAttribute('aria-current')==='location');
@@ -71,6 +99,8 @@ jobs:
                   assert.equal(await page.locator('html').getAttribute('lang'),'es-ES');
                   console.log('PASS manual override, translation and persistence');
                 }
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                assert.equal(errors.length,0,errors.join('; '));
                 await ctx.close();
               }
               const page=await browser.newPage({extraHTTPHeaders:{'accept-language':'es-MX,pt-BR;q=0.5'}});
