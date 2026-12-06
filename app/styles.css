@@ -284,3 +284,11 @@ footer{border-top:1px solid var(--edge);background:#080a10;color:var(--muted)}
 .digital-immersion[data-motion-ready=true] .featured-showcase .hero-visual{transform:perspective(1200px) translateY(var(--zoom-lift)) scale(var(--zoom-scale)) rotateX(var(--zoom-tilt));will-change:transform}
 .digital-immersion[data-motion-ready=true] .featured-showcase .hero-device.lead{animation:none;transform:rotateY(-10deg) rotateX(6deg) rotateZ(-2deg)}
 @media(prefers-reduced-motion:reduce){.digital-immersion .featured-showcase .hero-visual{transform:none!important;transition:none!important;will-change:auto}.digital-immersion .featured-showcase .hero-device.lead{animation:none;transform:none}}
+
+/* Official glass symbol and AXYRON.IA wordmark. */
+.brand{display:inline-flex;align-items:center;gap:.5rem;flex:none}
+.brand .brand-name{color:var(--paper);white-space:nowrap}
+.brand .brand-name span{color:#82adff}
+.brand-symbol{display:block;width:2.35rem;height:auto;object-fit:contain;filter:drop-shadow(0 0 5px #4388ff40)}
+@media(max-width:690px){.header .brand{font-size:clamp(1.05rem,4.8vw,1.4rem);gap:.32rem}.header .brand-symbol{width:1.85rem}.header-inner{gap:.5rem}.header nav{flex-wrap:wrap;justify-content:flex-end;column-gap:.6rem;row-gap:.25rem}}
+@media(max-width:350px){.header .brand-symbol{width:1.6rem}.header nav{font-size:.72rem;column-gap:.42rem}}
