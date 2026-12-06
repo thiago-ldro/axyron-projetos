@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 273 199" fill="none">
+<defs>
+<linearGradient id="glass" x1=".12" y1="0" x2=".83" y2="1"><stop stop-color="#f7fcff"/><stop offset=".19" stop-color="#b7c9e4"/><stop offset=".39" stop-color="#f2f7ff"/><stop offset=".61" stop-color="#9eaec9"/><stop offset=".83" stop-color="#eaf1fd"/><stop offset="1" stop-color="#a8bedf"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#8cadd9"/><stop offset=".43" stop-color="#f9fdff"/><stop offset=".66" stop-color="#7897c6"/><stop offset=".85" stop-color="#f1f9ff"/><stop offset="1" stop-color="#75a4ef"/></linearGradient>
+<linearGradient id="rim" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset=".33" stop-color="#a9c5ed"/><stop offset=".67" stop-color="#fff"/><stop offset="1" stop-color="#4f9eff"/></linearGradient>
+<radialGradient id="shine" cx=".22" cy=".12" r=".85"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#468eff" stop-opacity=".13"/></radialGradient>
+<path id="top" d="M92.2 83.8L135.5 17Q151 1 168.8 2.2Q185 2 195.8 15.8L267.2 113.2Q276 127 262 133.2H205.8Q202 133 200 129.5L153 68.5Q148 60 142.8 67.8L131.2 84Z"/>
+<path id="left" d="M166 85.5H65Q48 85.5 41.5 95.2L30.8 108.8L6.8 147.8Q-3 164 4.5 170Q8 174 13 173.8L50.2 173.5Q55 172 58 166L73 145Q80 137 88.2 136.5L123.8 136.2Q134 134 141.8 123.2L167.5 87.5Z"/>
+<path id="bottom" d="M200 134.2L169 95L122 158.2Q99 186.8 69.5 195Q75 197 83.5 196.5H142Q160 196 174.2 177.5L198.5 138.2Z"/>
+</defs>
+<g fill="url(#glass)" stroke="url(#bevel)" stroke-width="3.3" stroke-linejoin="round"><use href="#bottom"/><use href="#left"/><use href="#top"/></g>
+<g fill="url(#shine)" stroke="url(#rim)" stroke-width=".85" stroke-linejoin="round"><use href="#bottom"/><use href="#left"/><use href="#top"/></g>
+<g stroke="#fff" stroke-opacity=".63" stroke-width="1.15" stroke-linecap="round"><path d="M139 18Q164 -5 188 13L261 113"/><path d="M9 157L40 106Q50 91 66 91H156"/><path d="M83 193Q126 180 169 106"/></g>
+</svg>
