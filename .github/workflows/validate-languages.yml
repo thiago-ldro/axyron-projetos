@@ -5,6 +5,8 @@ on:
     paths:
       - 'lib/i18n*.ts'
       - 'components/language.tsx'
+      - 'components/typewriter-title.tsx'
+      - 'components/sections.tsx'
       - 'components/floating-navbar.tsx'
       - 'app/styles.css'
       - 'app/layout.tsx'
@@ -39,7 +41,7 @@ jobs:
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
                 assert.equal(await page.locator('html').getAttribute('lang'),lang);
-                assert.equal((await page.locator('.hero-words span').first().innerText()).trim(),word);
+                assert.equal((await page.locator('.hero-fixed-line').first().innerText()).trim(),word);
                 assert.equal(await page.locator('.header nav .language-choice[aria-pressed=true]').getAttribute('lang'),lang);
                 assert.equal(await page.locator('.language-strip').count(),0);
                 assert.equal(await page.locator('.floating-pill').count(),1);
@@ -72,6 +74,25 @@ jobs:
                   console.log('PASS manual override, translation and persistence');
                 }
                 await ctx.close();
+              }
+              for(const width of [393,1440]){
+                const page=await browser.newPage({viewport:{width,height:852},extraHTTPHeaders:{'x-vercel-ip-country':'BR'},reducedMotion:'no-preference'});
+                await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
+                const typed=page.locator('.hero-type-live');
+                await typed.scrollIntoViewIfNeeded();
+                assert.equal((await typed.innerText()).trim(),'digitais.');
+                const initialHeight=await page.locator('.hero-typed-line').evaluate(e=>e.getBoundingClientRect().height);
+                await page.waitForFunction(()=>document.querySelector('.hero-type-live')?.textContent==='que transformam.',{},{timeout:12000});
+                assert.equal(await page.locator('.hero-typed-line').evaluate(e=>e.getBoundingClientRect().height),initialHeight);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                await page.locator('.hero-type-pause').click();
+                const pausedText=await typed.innerText();
+                await page.waitForTimeout(3600);
+                assert.equal(await typed.innerText(),pausedText);
+                await page.emulateMedia({reducedMotion:'reduce'});
+                await page.waitForFunction(()=>document.querySelector('.hero-type-live')?.textContent==='digitais.');
+                console.log('PASS typewriter, stable height, pause and reduced motion',width);
+                await page.close();
               }
               const page=await browser.newPage({extraHTTPHeaders:{'accept-language':'es-MX,pt-BR;q=0.5'}});
               await page.goto('http://localhost:3000/');

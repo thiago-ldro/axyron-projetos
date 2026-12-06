@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {categoriesFrom,type Project} from '../lib/projects';
 import {Devices,Inquiry} from './portfolio';
 import {DigitalImmersion} from './digital-immersion';
+import {TypewriterTitle} from './typewriter-title';
 
 export async function Hero({projects}:{projects:Project[]}){
   const locale=await getLocale();
@@ -11,7 +12,7 @@ export async function Hero({projects}:{projects:Project[]}){
   const first=projects.find(x=>x.slug==='right-builder')||visuals[0]||projects[0];
   const second=visuals.find(x=>x.slug==='arquitetura-engenharia')||visuals.find(x=>x.slug!==first?.slug);
   return <><section className="hero hero-centered hero-stacked"><div className="shell hero-inner">
-    <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><h1><span className="hero-pretitle">{t(locale,"Não criamos apenas sites.")}</span><em className="hero-words"><span>{t(locale,"Criamos")}</span>{' '}<span>{t(locale,"experiências")}</span>{' '}<span>{t(locale,"digitais.")}</span></em></h1>
+    <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><TypewriterTitle locale={locale} pretitle={t(locale,"Não criamos apenas sites.")} first={t(locale,"Criamos")} second={t(locale,"experiências")} phrases={[t(locale,"digitais."),locale==='pt-BR'?'que transformam.':locale==='en-GB'?'impact.':'que transforman.']}/>
     <p>{t(locale,"Estratégia, design e tecnologia para transformar negócios e gerar oportunidades.")}</p>
     <div className="actions hero-actions hero-actions-compact"><Link className="button primary" href="#trabalhos">{t(locale,"Explorar projetos")}<span aria-hidden="true">↓</span></Link><Inquiry className="button secondary">{t(locale,"Quero um projeto exclusivo")}</Inquiry></div></div>
 
