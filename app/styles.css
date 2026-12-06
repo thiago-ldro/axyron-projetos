@@ -292,3 +292,17 @@ footer{border-top:1px solid var(--edge);background:#080a10;color:var(--muted)}
 .brand-symbol{display:block;width:2.35rem;height:auto;object-fit:contain;filter:drop-shadow(0 0 5px #4388ff40)}
 @media(max-width:690px){.header .brand{font-size:clamp(1.05rem,4.8vw,1.4rem);gap:.32rem}.header .brand-symbol{width:1.85rem}.header-inner{gap:.5rem}.header nav{flex-wrap:wrap;justify-content:flex-end;column-gap:.6rem;row-gap:.25rem}}
 @media(max-width:350px){.header .brand-symbol{width:1.6rem}.header nav{font-size:.72rem;column-gap:.42rem}}
+
+/* Compact, persistent language selector above the main navigation. */
+.language-strip{border-bottom:1px solid #759eff25;background:#0d1424}
+.language-strip-inner{display:flex;justify-content:flex-end;align-items:center;gap:.7rem;min-height:2.15rem;padding-block:.22rem}
+.language-caption{font-size:.65rem;color:#a8b7d1;letter-spacing:.03em}
+.language-options{display:flex;align-items:center;gap:.25rem}
+.language-choice{display:inline-flex;align-items:center;gap:.35rem;font:700 .69rem/1.2 var(--body);color:#b9c5db;background:transparent;border:1px solid transparent;border-radius:.36rem;padding:.32rem .5rem;cursor:pointer;white-space:nowrap}
+.language-choice[aria-pressed=true]{color:#eef5ff;background:#18305a;border-color:#729eff5c;box-shadow:0 0 7px #347aff20}
+.language-choice:hover{color:#fff;background:#142441}.language-choice:focus-visible{outline:2px solid #9bbdff;outline-offset:2px}
+.language-short{display:none}
+@media(max-width:690px){.language-strip-inner{min-height:2.15rem;justify-content:center;gap:.45rem}.language-caption{display:none}.language-choice{font-size:.67rem;padding:.34rem .42rem}.language-options{gap:.25rem}.header nav{min-width:0}.header nav a{white-space:nowrap}}
+@media(max-width:360px){.language-long{display:none}.language-short{display:inline}.language-choice{padding:.34rem .65rem}}
+html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
+@media(max-width:690px){html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.6rem,13.1vw,5.4rem)}html[lang=es-ES] .hero-stacked .hero-copy h1{font-size:clamp(2.6rem,13.5vw,5.5rem)}}
