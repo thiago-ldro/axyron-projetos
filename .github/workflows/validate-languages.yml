@@ -102,6 +102,18 @@ jobs:
                 console.log('PASS paired typewriter, gradient, stable height, pause and reduced motion',width);
                 await page.close();
               }
+              for(const country of ['BR','GB','ES']){
+                const page=await browser.newPage({viewport:{width:320,height:852},extraHTTPHeaders:{'x-vercel-ip-country':country},reducedMotion:'reduce'});
+                await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
+                for(const width of [320,393,768,1440]){
+                  await page.setViewportSize({width,height:852});
+                  await page.waitForFunction(()=>{const row=document.querySelector('.hero-type-secondary');if(!row)return false;const longest=Math.max(...Array.from(row.querySelectorAll('.hero-type-measure')).map(e=>e.getBoundingClientRect().width));const fitted=parseFloat(getComputedStyle(row).fontSize);return row.style.getPropertyValue('--hero-type-fit')&&longest*fitted/100<=row.clientWidth-8;});
+                  const result=await page.locator('.hero-type-secondary').evaluate(row=>{const live=row.querySelector('.hero-type-live');const style=getComputedStyle(row);const range=document.createRange();range.selectNodeContents(live.querySelector('.hero-type-text'));return {noWrap:getComputedStyle(live).whiteSpace==='nowrap',rects:range.getClientRects().length,fits:live.getBoundingClientRect().width<=row.clientWidth,overflow:document.documentElement.scrollWidth>innerWidth+1};});
+                  assert.ok(result.noWrap&&result.rects===1&&result.fits&&!result.overflow,JSON.stringify({country,width,...result}));
+                }
+                console.log('PASS single-line gradient headline at four widths',country);
+                await page.close();
+              }
               const page=await browser.newPage({extraHTTPHeaders:{'accept-language':'es-MX,pt-BR;q=0.5'}});
               await page.goto('http://localhost:3000/');
               assert.equal(await page.locator('html').getAttribute('lang'),'es-ES');

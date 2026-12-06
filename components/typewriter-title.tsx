@@ -28,6 +28,26 @@ const size=(s:string)=>Array.from(s).length;
 export function TypewriterTitle({locale}:{locale:Locale}){
  const pairs=headlines[locale];
  const root=useRef<HTMLDivElement>(null);
+ // Measure all translated secondary phrases at the same reference size.
+ // Fit once per container width, not once per typed character.
+ useEffect(()=>{
+  const row=root.current?.querySelector<HTMLElement>('.hero-type-secondary');
+  if(!row)return;
+  let previousWidth=0;
+  const fit=()=>{
+   const width=row.clientWidth;
+   if(!width||width===previousWidth)return;
+   previousWidth=width;
+   const measures=Array.from(row.querySelectorAll<HTMLElement>('.hero-type-measure'));
+   const longest=Math.max(...measures.map(el=>el.getBoundingClientRect().width),1);
+   const fitted=Math.floor((Math.max(1,width-14)/longest)*10000)/100;
+   row.style.setProperty('--hero-type-fit',fitted+'px');
+  };
+  fit();
+  const observer=new ResizeObserver(fit);
+  observer.observe(row);
+  return()=>observer.disconnect();
+ },[locale]);
  const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[tabVisible,setTabVisible]=useState(true),[paused,setPaused]=useState(false);
  const [frame,setFrame]=useState<Frame>({index:0,first:size(pairs[0][0]),second:size(pairs[0][1]),phase:'initial'});
  useEffect(()=>{
