@@ -35,13 +35,13 @@ jobs:
           (async()=>{
             const browser=await chromium.launch();
             try{
-              for(const [country,lang,word] of [['BR','pt-BR','Criamos'],['GB','en-GB','We create'],['ES','es-ES','Creamos'],['MX','es-ES','Creamos'],['DE','en-GB','We create']]){
+              for(const [country,lang,word] of [['BR','pt-BR','Criamos experiências digitais.'],['GB','en-GB','We create digital experiences.'],['ES','es-ES','Creamos experiencias digitales.'],['MX','es-ES','Creamos experiencias digitales.'],['DE','en-GB','We create digital experiences.']]){
                 const ctx=await browser.newContext({viewport:{width:393,height:852},extraHTTPHeaders:{'x-vercel-ip-country':country,'accept-language':'en-GB'},reducedMotion:'reduce'});
                 const page=await ctx.newPage();
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
                 assert.equal(await page.locator('html').getAttribute('lang'),lang);
-                assert.equal((await page.locator('.hero-fixed-line').first().innerText()).trim(),word);
+                assert.equal((await page.locator('.hero-type-secondary .hero-type-text').innerText()).trim(),word);
                 assert.equal(await page.locator('.header nav .language-choice[aria-pressed=true]').getAttribute('lang'),lang);
                 assert.equal(await page.locator('.language-strip').count(),0);
                 assert.equal(await page.locator('.floating-pill').count(),1);
@@ -78,20 +78,28 @@ jobs:
               for(const width of [393,1440]){
                 const page=await browser.newPage({viewport:{width,height:852},extraHTTPHeaders:{'x-vercel-ip-country':'BR'},reducedMotion:'no-preference'});
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
-                const typed=page.locator('.hero-type-live');
-                await typed.scrollIntoViewIfNeeded();
-                assert.equal((await typed.innerText()).trim(),'digitais.');
-                const initialHeight=await page.locator('.hero-typed-line').evaluate(e=>e.getBoundingClientRect().height);
-                await page.waitForFunction(()=>document.querySelector('.hero-type-live')?.textContent==='que transformam.',{},{timeout:12000});
-                assert.equal(await page.locator('.hero-typed-line').evaluate(e=>e.getBoundingClientRect().height),initialHeight);
+                const title=page.locator('.hero-type-title');
+                const first=page.locator('.hero-type-primary .hero-type-text');
+                const second=page.locator('.hero-type-secondary .hero-type-text');
+                await title.scrollIntoViewIfNeeded();
+                await page.waitForFunction(()=>document.querySelector('.hero-type-title')?.getAttribute('data-phase')==='hold');
+                assert.equal(await first.innerText(),'Não criamos apenas sites.');
+                assert.equal(await second.innerText(),'Criamos experiências digitais.');
+                const height=await title.evaluate(e=>e.getBoundingClientRect().height);
+                await page.waitForFunction(()=>document.querySelector('.hero-type-title[data-pair="1"][data-phase="hold"]'),{},{timeout:15000});
+                assert.equal(await first.innerText(),'Não apenas automatizamos.');
+                assert.equal(await second.innerText(),'Transformamos operações.');
+                assert.ok(Math.abs(await title.evaluate(e=>e.getBoundingClientRect().height)-height)<1);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                assert.ok(await second.evaluate(e=>getComputedStyle(e).backgroundImage.includes('linear-gradient')));
                 await page.locator('.hero-type-pause').click();
-                const pausedText=await typed.innerText();
-                await page.waitForTimeout(3600);
-                assert.equal(await typed.innerText(),pausedText);
+                const pausedFirst=await first.innerText(),pausedSecond=await second.innerText();
+                await page.waitForTimeout(3800);
+                assert.equal(await first.innerText(),pausedFirst);
+                assert.equal(await second.innerText(),pausedSecond);
                 await page.emulateMedia({reducedMotion:'reduce'});
-                await page.waitForFunction(()=>document.querySelector('.hero-type-live')?.textContent==='digitais.');
-                console.log('PASS typewriter, stable height, pause and reduced motion',width);
+                await page.waitForFunction(()=>document.querySelector('.hero-type-secondary .hero-type-text')?.textContent==='Criamos experiências digitais.');
+                console.log('PASS paired typewriter, gradient, stable height, pause and reduced motion',width);
                 await page.close();
               }
               const page=await browser.newPage({extraHTTPHeaders:{'accept-language':'es-MX,pt-BR;q=0.5'}});
