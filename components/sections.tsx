@@ -6,12 +6,12 @@ export function Hero({projects}:{projects:Project[]}){
   const visuals=projects.filter(p=>p.media.desktop);
   const first=projects.find(x=>x.slug==='right-builder')||visuals[0]||projects[0];
   const second=visuals.find(x=>x.slug==='arquitetura-engenharia')||visuals.find(x=>x.slug!==first?.slug);
-  return <section className="hero hero-centered"><div className="shell hero-inner">
-    <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><h1><span className="hero-pretitle">Não criamos apenas sites.</span><em>Criamos experiências digitais.</em></h1>
-    <p>Unimos estratégia, design e tecnologia para transformar negócios em experiências digitais que conectam e geram oportunidades.</p>
-    <div className="actions hero-actions"><Link className="button primary" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></Link><Inquiry className="button secondary">Quero um projeto exclusivo</Inquiry></div></div>
-    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/>{first.slug==='right-builder'&&<div className="hero-international"><span aria-hidden="true">🇬🇧</span><div><strong>Right Builder Co.</strong><small>Projeto internacional · Reino Unido</small></div></div>}</div>}</div>
-  </div><div className="shell hero-foot"><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span><Link href="#trabalhos">Desça para explorar <span aria-hidden="true">↓</span></Link></div></section>;
+  return <><section className="hero hero-centered hero-stacked"><div className="shell hero-inner">
+    <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><h1><span className="hero-pretitle">Não criamos apenas sites.</span><em className="hero-words"><span>Criamos</span>{' '}<span>experiências</span>{' '}<span>digitais.</span></em></h1>
+    <p>Estratégia, design e tecnologia para transformar negócios e gerar oportunidades.</p>
+    <div className="actions hero-actions hero-actions-compact"><Link className="button primary" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></Link><Inquiry className="button secondary">Quero um projeto exclusivo</Inquiry></div></div>
+
+  </div><div className="shell hero-foot"><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span><Link href="#trabalhos">Desça para explorar <span aria-hidden="true">↓</span></Link></div></section>{first&&<section className="featured-showcase" aria-label="Projeto em destaque"><div className="shell"><p className="eyebrow"><i/> PROJETO INTERNACIONAL EM DESTAQUE</p>    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/>{first.slug==='right-builder'&&<div className="hero-international"><span aria-hidden="true">🇬🇧</span><div><strong>Right Builder Co.</strong><small>Projeto internacional · Reino Unido</small></div></div>}</div>}</div></div></section>}</>;
 }
 export function Indicators({projects}:{projects:Project[]}){
   return <dl className="shell indicators"><div><dd>{String(projects.length).padStart(2,'0')}</dd><dt>Projetos no portfólio</dt></div><div><dd>{String(categoriesFrom(projects).length).padStart(2,'0')}</dd><dt>Segmentos representados</dt></div><div><dd>Design</dd><dt>Experiência responsiva</dt></div><div><dd>Dev</dd><dt>Desenvolvimento personalizado</dt></div></dl>;
