@@ -44,6 +44,7 @@ jobs:
                 if(overflow||errors.length)throw Error('Viewport issue '+width+' '+errors.join('; '));
                 await page.emulateMedia({reducedMotion:'reduce'});
                 await page.waitForFunction(()=>!document.querySelector('.digital-immersion').dataset.motionReady);
+                await page.waitForFunction(()=>getComputedStyle(document.querySelector('.featured-showcase .hero-visual')).transform==='none',{},{timeout:5000});
                 const transform=await page.locator('.featured-showcase .hero-visual').evaluate(e=>getComputedStyle(e).transform);
                 if(transform!=='none')throw Error('Reduced motion failed');
                 console.log('PASS',width,'portal',a,'->',b,'zoom',zoom,'reduced motion',transform);

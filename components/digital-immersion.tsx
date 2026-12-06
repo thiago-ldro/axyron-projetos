@@ -35,7 +35,7 @@ export function DigitalImmersion({children}:{children:ReactNode}){
   function queue(){if(visible&&!reduced.matches&&!frame)frame=requestAnimationFrame(paint);}
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)queue();else if(frame){cancelAnimationFrame(frame);frame=0;}},{rootMargin:'120px 0px'});
   observer.observe(el);
-  function motionChange(){if(reduced.matches){delete el!.dataset.motionReady;if(frame){cancelAnimationFrame(frame);frame=0;}}else queue();}
+  function motionChange(){if(reduced.matches){delete el!.dataset.motionReady;for(const name of ['--portal-scale','--portal-fade','--portal-energy','--portal-travel','--portal-turn','--zoom-scale','--zoom-lift','--zoom-tilt','--zoom-glow'])el!.style.removeProperty(name);if(frame){cancelAnimationFrame(frame);frame=0;}}else queue();}
   window.addEventListener('scroll',queue,{passive:true});
   window.addEventListener('resize',queue);
   reduced.addEventListener('change',motionChange);
