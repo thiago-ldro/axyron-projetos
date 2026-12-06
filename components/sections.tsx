@@ -4,8 +4,8 @@ import {Devices,Inquiry} from './portfolio';
 
 export function Hero({projects}:{projects:Project[]}){
   const visuals=projects.filter(p=>p.media.desktop);
-  const first=visuals.find(x=>x.slug==='mtm-advocacia')||visuals[0]||projects[0];
-  const second=visuals.find(x=>x.slug==='arquitetura-engenharia')||visuals[1];
+  const first=projects.find(x=>x.slug==='right-builder')||visuals[0]||projects[0];
+  const second=visuals.find(x=>x.slug==='arquitetura-engenharia')||visuals.find(x=>x.slug!==first?.slug);
   return <section className="hero"><div className="shell hero-inner">
     <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><h1>Não criamos apenas sites.<br/><em>Criamos experiências digitais.</em></h1>
     <p>Cada projeto nasce de uma identidade única. Unimos estratégia, design e tecnologia para transformar negócios em experiências digitais que impressionam, conectam e geram oportunidades.</p>
