@@ -1,9 +1,90 @@
 {
-  "vivant":{"availability":"captured","identity":"Tipografia editorial, seções de odontologia em tons suaves e fotografia de destaque.","features":["Catálogo de tratamentos","Formulário para agendamento","Galeria institucional","Perguntas frequentes"],"embeddable":false},
-  "prosperity":{"availability":"captured","identity":"Composição editorial para apresentar a clínica, a equipe e seus canais de atendimento.","features":["Seleção de atendimentos","Apresentação da equipe","Agendamento de consulta","Localização e perguntas frequentes"],"embeddable":false},
-  "conexa":{"availability":"captured","identity":"Identidade editorial odontológica e uma narrativa de cuidado por etapas.","features":["Áreas de atendimento","Galeria da clínica","Perfil da equipe","Fluxo de avaliação"],"embeddable":false},
-  "mtm":{"availability":"captured","identity":"Fotografia arquitetônica, fundo em grafite e tipografia serifada com destaques em champagne.","features":["Seis áreas jurídicas com páginas próprias","Animações de rolagem","Formulário com encaminhamento ao WhatsApp","Mapa sob demanda"],"embeddable":true},
-  "arquitetura":{"availability":"captured","identity":"Imagens amplas de arquitetura e composições assimétricas para os projetos em estudo.","features":["Galeria de projetos","Apresentação do processo criativo","Conteúdo de arquitetura, urbanismo e engenharia"],"embeddable":false},
-  "sorrisokids":{"availability":"captured","identity":"Estética de quadrinhos em azul, vermelho e amarelo, com um dentinho herói original.","features":["Minijogo de escovação com certificado","Missões interativas de atendimento","Narrativa animada na rolagem","WhatsApp e mapa sob demanda"],"embeddable":false},
-  "solar":{"availability":"captured","identity":"Narrativa visual em torno do sol e explicações ilustradas sobre energia fotovoltaica.","features":["Simulação de economia","Explicação visual da geração de energia","Serviços e opções de instalação","Solicitação de orçamento"],"embeddable":false}
+  "vivant": {
+    "availability": "captured",
+    "identity": "Tipografia editorial, seções de odontologia em tons suaves e fotografia de destaque.",
+    "features": [
+      "Catálogo de tratamentos",
+      "Formulário para agendamento",
+      "Galeria institucional",
+      "Perguntas frequentes"
+    ],
+    "embeddable": false
+  },
+  "prosperity": {
+    "availability": "captured",
+    "identity": "Composição editorial para apresentar a clínica, a equipe e seus canais de atendimento.",
+    "features": [
+      "Seleção de atendimentos",
+      "Apresentação da equipe",
+      "Agendamento de consulta",
+      "Localização e perguntas frequentes"
+    ],
+    "embeddable": false
+  },
+  "conexa": {
+    "availability": "captured",
+    "identity": "Identidade editorial odontológica e uma narrativa de cuidado por etapas.",
+    "features": [
+      "Áreas de atendimento",
+      "Galeria da clínica",
+      "Perfil da equipe",
+      "Fluxo de avaliação"
+    ],
+    "embeddable": false
+  },
+  "mtm": {
+    "availability": "captured",
+    "identity": "Fotografia arquitetônica, fundo em grafite e tipografia serifada com destaques em champagne.",
+    "features": [
+      "Seis áreas jurídicas com páginas próprias",
+      "Animações de rolagem",
+      "Formulário com encaminhamento ao WhatsApp",
+      "Mapa sob demanda"
+    ],
+    "embeddable": true
+  },
+  "arquitetura": {
+    "availability": "captured",
+    "identity": "Imagens amplas de arquitetura e composições assimétricas para os projetos em estudo.",
+    "features": [
+      "Galeria de projetos",
+      "Apresentação do processo criativo",
+      "Conteúdo de arquitetura, urbanismo e engenharia"
+    ],
+    "embeddable": false
+  },
+  "sorrisokids": {
+    "availability": "captured",
+    "identity": "Estética de quadrinhos em azul, vermelho e amarelo, com um dentinho herói original.",
+    "features": [
+      "Minijogo de escovação com certificado",
+      "Missões interativas de atendimento",
+      "Narrativa animada na rolagem",
+      "WhatsApp e mapa sob demanda"
+    ],
+    "embeddable": false
+  },
+  "solar": {
+    "availability": "captured",
+    "identity": "Narrativa visual em torno do sol e explicações ilustradas sobre energia fotovoltaica.",
+    "features": [
+      "Simulação de economia",
+      "Explicação visual da geração de energia",
+      "Serviços e opções de instalação",
+      "Solicitação de orçamento"
+    ],
+    "embeddable": false
+  },
+  "right-builder": {
+    "availability": "captured",
+    "identity": "Identidade original da empresa, com tipografia moderna e fotografias do catálogo de serviços.",
+    "features": [
+      "Website responsivo em inglês britânico",
+      "Catálogo com oito serviços e filtros",
+      "Galeria de fotografias de obras",
+      "Formulário de orçamento integrado ao WhatsApp",
+      "Imagens otimizadas em WebP"
+    ],
+    "embeddable": false
+  }
 }
