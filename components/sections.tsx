@@ -10,7 +10,7 @@ export function Hero({projects}:{projects:Project[]}){
     <div className="hero-copy"><p className="eyebrow"><i/> AXYRON® — SELECTED WORKS</p><h1>Não criamos apenas sites.<br/><em>Criamos experiências digitais.</em></h1>
     <p>Cada projeto nasce de uma identidade única. Unimos estratégia, design e tecnologia para transformar negócios em experiências digitais que impressionam, conectam e geram oportunidades.</p>
     <div className="actions"><Link className="button primary" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></Link><Inquiry className="button secondary">Quero um projeto exclusivo</Inquiry></div></div>
-    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/></div>}</div>
+    <div className="hero-visual">{second&&<div className="hero-device ghost"><Devices project={second} eager/></div>}{first&&<div className="hero-device lead"><Devices project={first} eager/>{first.slug==='right-builder'&&<div className="hero-international"><span aria-hidden="true">🇬🇧</span><div><strong>Right Builder Co.</strong><small>Projeto internacional · Reino Unido</small></div></div>}</div>}</div>
   </div><div className="shell hero-foot"><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span><Link href="#trabalhos">Desça para explorar <span aria-hidden="true">↓</span></Link></div></section>;
 }
 export function Indicators({projects}:{projects:Project[]}){
