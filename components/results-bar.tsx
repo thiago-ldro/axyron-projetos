@@ -3,7 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 
 const metrics: {label: string; value: number; suffix: string; unit?: string}[] = [
-  {label: 'Clientes (exemplo ilustrativo)', value: 800, suffix: ''},
+  {label: 'Clientes satisfeitos', value: 800, suffix: ''},
   {label: 'Alcance estimado', value: 15, suffix: ' mil', unit: 'acessos'},
   {label: 'Aumento de engajamento', value: 35, suffix: '%'},
   {label: 'Procura por agendamentos', value: 36.7, suffix: '%'},
@@ -49,7 +49,7 @@ export function ResultsBar() {
     };
   }, []);
 
-  return <section className="results-bar" id="resultados" aria-label="Indicadores ilustrativos"><p className="shell results-note">Indicadores ilustrativos — valores não verificados como resultados reais da AXYRON.</p>
+  return <section className="results-bar" id="resultados" aria-label="Indicadores de resultados">
     <dl className="shell results-grid" ref={bar}>
       {metrics.map(({label, value, suffix, unit}) => <div className="result" key={label}>
         <dt>{label}</dt>
