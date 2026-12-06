@@ -1,0 +1,64 @@
+name: Futuristic experience validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/futuristic-check.yml'
+      - 'components/future-experience.tsx'
+      - 'app/futuristic.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Browser validation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/check" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/check/node_modules/.bin/playwright" install --with-deps chromium
+          npm run start -- --port 3000 > /tmp/axyron-start.log 2>&1 &
+          for i in $(seq 1 40); do if curl -fsS http://localhost:3000/ >/dev/null; then break; fi; sleep 1; done
+          cat > "$RUNNER_TEMP/check/verify.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const [width,height] of [[1440,900],[390,844]]){
+                const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                const response=await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
+                if(!response?.ok())throw Error('Home failed');
+                await page.getByRole('heading',{name:/SITES E SISTEMAS/}).waitFor();
+                if(await page.locator('.ecosystem-product').count()!==8)throw Error('Missing ecosystem products');
+                if(await page.locator('.project-card').count()!==8)throw Error('Missing portfolio projects');
+                const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+                if(overflow)throw Error('Horizontal overflow at '+width);
+                if(width===390){await page.getByRole('button',{name:'Menu'}).click();await page.locator('#main-nav').waitFor({state:'visible'});await page.getByRole('button',{name:'Fechar'}).click();}
+                await page.locator('.product-trigger').first().click();
+                if(await page.locator('.product-more').count()!==1)throw Error('Product interaction failed');
+                await page.getByRole('button',{name:'Ver prévia'}).first().click();
+                await page.locator('dialog.viewer[open]').waitFor();
+                await page.locator('dialog.viewer').getByRole('button',{name:'Fechar'}).click();
+                for(const slug of ['right-builder','fabio-barber-shop']){
+                  const result=await page.request.get('http://localhost:3000/projetos/'+slug);
+                  if(!result.ok())throw Error('Missing project '+slug);
+                  for(const name of ['desktop','mobile','full']){
+                    const im=await page.request.get('http://localhost:3000/capturas/'+slug+'/'+name+'.webp');
+                    if(!im.ok()||!im.headers()['content-type']?.includes('image/webp'))throw Error('Missing '+slug+'/'+name);
+                  }
+                }
+                const metrics=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoaded:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),resources:performance.getEntriesByType('resource').length}});
+                if(errors.length)throw Error(errors.join('; '));
+                console.log('PASS',width,height,JSON.stringify(metrics));
+                await page.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/check/verify.cjs"
