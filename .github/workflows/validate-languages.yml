@@ -5,6 +5,8 @@ on:
     paths:
       - 'lib/i18n*.ts'
       - 'components/language.tsx'
+      - 'components/floating-navbar.tsx'
+      - 'app/styles.css'
       - 'app/layout.tsx'
       - '.github/workflows/validate-languages.yml'
   workflow_dispatch:
@@ -40,12 +42,21 @@ jobs:
                 assert.equal((await page.locator('.hero-words span').first().innerText()).trim(),word);
                 assert.equal(await page.locator('.header nav .language-choice[aria-pressed=true]').getAttribute('lang'),lang);
                 assert.equal(await page.locator('.language-strip').count(),0);
+                assert.equal(await page.locator('.floating-pill').count(),1);
+                assert.equal(await page.locator('.pill-toggle').isVisible(),true);
                 assert.equal(await page.locator('.language-dropdown').getAttribute('open'),null);
                 assert.equal(await page.locator('.project-card').count(),8);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
                 assert.equal(errors.length,0,errors.join('; '));
                 console.log('PASS country',country,lang);
                 if(country==='BR'){
+                  await page.locator('.pill-toggle').click();
+                  await page.locator('.pill-links a[href="#solucoes"]').click();
+                  await page.waitForFunction(()=>document.querySelector('.pill-links a[href="#solucoes"]')?.getAttribute('aria-current')==='location');
+                  assert.equal(await page.locator('.pill-toggle').getAttribute('aria-expanded'),'false');
+                  await page.evaluate(()=>window.scrollTo(0,0));
+                  await page.waitForFunction(()=>document.querySelector('.pill-links a[href="/"]')?.getAttribute('aria-current')==='location');
+                  console.log('PASS mobile menu and active section');
                   await page.locator('.language-trigger').click();
                   await Promise.all([page.waitForNavigation({waitUntil:'networkidle'}),page.getByRole('button',{name:'English',exact:true}).click()]);
                   assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');
