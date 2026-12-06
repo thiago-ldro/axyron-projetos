@@ -16,12 +16,12 @@ export const getProjects=cache(async ():Promise<Project[]>=>{
     const signed=new Map((uploads||[]).flatMap(item=>item.path&&item.signedUrl?[[item.path,item.signedUrl]]:[]));
     return projects.map(p=>{
       const bundled=initialProjects.find(project=>project.slug===p.slug&&project.availability==='captured');
-      const media:Media={...(p.slug==='right-builder'?bundled?.media:{}),...p.media};
+      const media:Media={...(bundled?.media),...p.media};
       for(const [field,value] of Object.entries(p.media_paths||{})){
         const link=signed.get(value);
         if(link)media[field as MediaKey]=link;
       }
-      return {...p,media,availability:p.slug==='right-builder'&&bundled&&media.desktop&&media.mobile&&media.full?'captured':p.availability};
+      return {...p,media,availability:bundled&&media.desktop&&media.mobile&&media.full?'captured':p.availability};
     });
   } catch {console.error('O portfólio está indisponível');return [];}
 });

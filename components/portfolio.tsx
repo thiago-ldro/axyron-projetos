@@ -60,16 +60,17 @@ export function Gallery({projects,filters=true}:{projects:Project[];filters?:boo
     {filters&&<div className="filters" aria-label="Filtrar projetos">{categories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>}
     {!visible.length&&<p className="muted">Nenhum projeto disponível nesta seleção.</p>}
     <div className="project-grid" key={category}>{visible.map((p)=>{
-      const international=p.slug==='right-builder';
+      const international=p.categories.includes('Reino Unido');
+      const spotlight=p.slug==='right-builder';
       const index=visible.indexOf(p)+1;
-      return <article className={international?"project-card international-project":"project-card"} key={p.slug}>
+      return <article className={spotlight?"project-card international-project":"project-card"} key={p.slug}>
         <div className="project-art"><Devices project={p}/>
           {p.media.full&&<div className="project-reel" aria-hidden="true"><img src={p.media.full} alt="" loading="lazy"/></div>}
           <span className="project-index">{String(index).padStart(2,'0')}</span>
-          {international&&<span className="international-ribbon"><span aria-hidden="true">🇬🇧</span> Reino Unido</span>}
+          {international&&<span className="international-ribbon"><span aria-hidden="true">🇬🇧</span> {p.slug==='fabio-barber-shop'?'Londres · Reino Unido':'Reino Unido'}</span>}
           <PreviewButton project={p} className="button card-preview" label="Ver prévia"/>
         </div>
-        <div className="project-copy">{international&&<p className="international-kicker">PROJETO INTERNACIONAL EM DESTAQUE</p>}<div className="metadata"><span>{p.segment}</span><span>{projectTypes[p.kind]}</span></div><h3><Link href={'/projetos/'+p.slug}>{international&&<span aria-hidden="true">🇬🇧 </span>}{p.name}</Link></h3><p>{p.description}</p>
+        <div className="project-copy">{international&&<p className="international-kicker">{spotlight?"PROJETO INTERNACIONAL EM DESTAQUE":"PROJETO INTERNACIONAL"}</p>}<div className="metadata"><span>{p.segment}</span><span>{projectTypes[p.kind]}</span></div><h3><Link href={'/projetos/'+p.slug}>{international&&<span aria-hidden="true">🇬🇧 </span>}{p.name}</Link></h3><p>{p.description}</p>
           <div className="actions"><Link className="button secondary" href={'/projetos/'+p.slug}>Ver projeto</Link><Visit project={p} label="Visitar site" className="text-link"/><Inquiry project={p} className="text-link">Solicitar semelhante</Inquiry></div>
         </div>
       </article>;

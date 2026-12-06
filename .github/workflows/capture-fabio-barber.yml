@@ -1,0 +1,78 @@
+name: Capture Fabio Barber Shop portfolio
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-fabio-barber.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: capture-fabio-barber
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install capture tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-capture" --no-audit --no-fund playwright@1.51.1 sharp@0.33.5
+          "$RUNNER_TEMP/portfolio-capture/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Capture and validate real website
+        run: |
+          cat > "$RUNNER_TEMP/portfolio-capture/capture.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const sharp=require('sharp');
+          const fs=require('node:fs/promises');
+          const path=require('node:path');
+          const root=process.cwd();
+          const dir=path.join(root,'public/capturas/fabio-barber-shop');
+          const url='https://fabio-barber-shop.vercel.app/';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              await fs.mkdir(dir,{recursive:true});
+              for(const [mode,width,height,mobile] of [['desktop',1440,900,false],['mobile',390,844,true]]){
+                const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile});
+                const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
+                if(!response?.ok())throw Error('Website HTTP '+response?.status());
+                await page.locator('h1').waitFor({state:'visible'});
+                if(!/Good hair/i.test(await page.locator('h1').innerText()))throw Error('Unexpected page content');
+                await page.evaluate(async()=>{await document.fonts.ready;for(const im of document.images)im.loading='eager';await Promise.all([...document.images].map(im=>im.decode().catch(()=>{})));});
+                const failed=await page.evaluate(()=>[...document.images].filter(im=>!im.complete||!im.naturalWidth).map(im=>im.src));
+                if(failed.length)throw Error('Images failed to load: '+failed.join(', '));
+                await page.evaluate(()=>window.scrollTo(0,0));
+                const png=await page.screenshot({animations:'disabled'});
+                await sharp(png).webp({quality:88}).toFile(path.join(dir,mode+'.webp'));
+                if(!mobile){
+                  const full=await page.screenshot({fullPage:true,animations:'disabled'});
+                  await sharp(full).webp({quality:84}).toFile(path.join(dir,'full.webp'));
+                }
+                await page.close();
+              }
+              for(const mode of ['desktop','mobile','full']){
+                const meta=await sharp(path.join(dir,mode+'.webp')).metadata();
+                if(meta.width<390||meta.height<800)throw Error('Invalid screenshot '+mode);
+                console.log(mode,meta.width,meta.height);
+              }
+              const catalogPath=path.join(root,'public/capturas/catalogo.json');
+              const catalog=JSON.parse(await fs.readFile(catalogPath,'utf8'));
+              catalog['fabio-barber-shop']={availability:'captured',identity:'Identidade editorial de barbearia, com tipografia contemporânea e apresentação de serviços.',features:["Website responsivo em inglês britânico","Apresentação de cortes e cuidados com a barba","Galeria de estilos","Solicitação de agendamento pelo WhatsApp","Informações de localização e perguntas frequentes"],embeddable:false};
+              await fs.writeFile(catalogPath,JSON.stringify(catalog,null,2)+'\n');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/portfolio-capture/capture.cjs"
+      - name: Commit verified captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/capturas/fabio-barber-shop public/capturas/catalogo.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add verified Fabio Barber Shop desktop, mobile and full-page captures"
+          git pull --rebase origin main
+          git push origin HEAD:main
