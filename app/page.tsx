@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {Gallery} from '../components/portfolio';
+import {CountryMarquee,Gallery} from '../components/portfolio';
 import {ResultsBar} from '../components/results-bar';
 import {CTA,Hero,Indicators,Services} from '../components/sections';
 import {getProjects} from '../lib/projects-server';
@@ -8,7 +8,7 @@ export const metadata: Metadata = {alternates: {canonical: '/'}};
 
 export default async function Home(){
  const projects=await getProjects();
- return <div className="public-site"><Hero projects={projects}/><ResultsBar/>
+ return <div className="public-site"><CountryMarquee/><Hero projects={projects}/><ResultsBar/>
    <section className="section" id="trabalhos" aria-labelledby="portfolio-title">
      <div className="shell">
        <div className="section-heading"><h2 id="portfolio-title">Portfólio completo.</h2></div>

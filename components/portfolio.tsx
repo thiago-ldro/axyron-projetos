@@ -140,3 +140,15 @@ export function MotionLayer(){
   },[]);
   return <><div className="page-progress" aria-hidden="true"/><div className="pointer-light" ref={dot} aria-hidden="true"/></>;
 }
+
+const servedCountries=[['Brasil','🇧🇷'],['Reino Unido','🇬🇧'],['Itália','🇮🇹'],['Estados Unidos','🇺🇸'],['Canadá','🇨🇦'],['Emirados Árabes Unidos','🇦🇪']] as const;
+export function CountryMarquee(){
+  const [paused,setPaused]=useState(false);
+  return <section className={'country-marquee'+(paused?' is-paused':'')} aria-label="Países atendidos pela AXYRON">
+    <div className="country-label"><span aria-hidden="true" className="country-signal"/> <span>Presença global</span></div>
+    <div className="country-window"><div className="country-track">
+      {[0,1].map(copy=><ul key={copy} className="country-group" aria-hidden={copy===1?true:undefined}>{servedCountries.map(([name,flag])=><li key={name}><span>{name}</span><span className="country-flag" aria-hidden="true">{flag}</span><span className="country-separator" aria-hidden="true">•</span></li>)}</ul>)}
+    </div></div>
+    <button className="country-pause" type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Retomar movimento da faixa de países':'Pausar movimento da faixa de países'}>{paused?'▶':'Ⅱ'}</button>
+  </section>;
+}
