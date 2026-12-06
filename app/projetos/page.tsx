@@ -10,6 +10,6 @@ export default async function Projects(){
  return <div className="public-site"><Hero projects={projects}/><Indicators projects={projects}/>
   <section id="trabalhos" className="section"><div className="shell">
    <div className="section-heading"><div><p className="eyebrow">GALERIA DE PROJETOS</p><h2>Ideias transformadas em experiências reais.</h2></div><p>Explore alguns dos projetos desenvolvidos pela AXYRON e descubra como criamos soluções digitais para diferentes segmentos.</p></div>
-   <Gallery projects={projects}/>
+   <Gallery projects={projects} filters={false}/>
   </div></section><Showcase projects={projects}/><ResultsBar/><Services/><CTA/></div>;
 }
