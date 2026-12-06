@@ -86,5 +86,17 @@
       "Imagens otimizadas em WebP"
     ],
     "embeddable": false
+  },
+  "fabio-barber-shop": {
+    "availability": "captured",
+    "identity": "Identidade editorial de barbearia, com tipografia contemporânea e apresentação de serviços.",
+    "features": [
+      "Website responsivo em inglês britânico",
+      "Apresentação de cortes e cuidados com a barba",
+      "Galeria de estilos",
+      "Solicitação de agendamento pelo WhatsApp",
+      "Informações de localização e perguntas frequentes"
+    ],
+    "embeddable": false
   }
 }
