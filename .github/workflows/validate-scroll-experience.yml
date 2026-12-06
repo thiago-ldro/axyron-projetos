@@ -31,20 +31,14 @@ jobs:
                 const page=await browser.newPage({viewport:{width,height:852}});
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:3000/',{waitUntil:'networkidle'});
-                const stage=page.locator('.glass-logo-stage');
-                await stage.scrollIntoViewIfNeeded();
-                await page.waitForFunction(()=>document.querySelector('.glass-logo-stage')?.dataset.logoVisible==='true');
-                await page.locator('.glass-logo-face').first().evaluate(im=>im.decode());
-                const first=await page.locator('.glass-logo-rotor').evaluate(e=>getComputedStyle(e).transform);
-                await page.waitForFunction(old=>getComputedStyle(document.querySelector('.glass-logo-rotor')).transform!==old,first);
-                if(await page.locator('.immersion-gate,.immersion-exit,.immersion-portal').count())throw Error('Old portal remains');
+                if(await page.locator('.glass-logo-stage,.immersion-gate,.immersion-exit,.immersion-portal').count())throw Error('Removed transition remains');
                 await page.locator('.featured-showcase').scrollIntoViewIfNeeded();
                 await page.waitForFunction(()=>document.querySelector('.digital-immersion')?.dataset.motionReady==='true');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)||errors.length)throw Error('Viewport issue '+width+' '+errors.join('; '));
                 await page.emulateMedia({reducedMotion:'reduce'});
                 await page.waitForFunction(()=>!document.querySelector('.digital-immersion').dataset.motionReady);
-                await page.waitForFunction(()=>getComputedStyle(document.querySelector('.glass-logo-rotor')).animationName==='none'&&getComputedStyle(document.querySelector('.featured-showcase .hero-visual')).transform==='none');
-                console.log('PASS',width,'glass logo rotates, old portal removed, reduced motion supported');
+                await page.waitForFunction(()=>getComputedStyle(document.querySelector('.featured-showcase .hero-visual')).transform==='none');
+                console.log('PASS',width,'transition removed, project zoom and reduced motion supported');
                 await page.close();
               }
             }finally{await browser.close();}

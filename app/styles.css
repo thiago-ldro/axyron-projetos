@@ -275,22 +275,12 @@ footer{border-top:1px solid var(--edge);background:#080a10;color:var(--muted)}
 }
 
 
-/* Glass logo transition: no portal, blackout or scroll overlay. */
+/* Featured project scroll zoom, without an intervening visual section. */
 .digital-immersion{position:relative;isolation:isolate;--zoom-scale:1;--zoom-lift:0px;--zoom-tilt:0deg;--zoom-glow:.6}
-.glass-logo-stage{height:clamp(12rem,23vw,21rem);display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;perspective:900px;background:radial-gradient(ellipse at 50% 45%,#152c59 0%,#0c152a 42%,#07080c 85%)}
-.glass-logo-aura{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 54%,#3987ff36,transparent 47%);z-index:-1}
-.glass-logo-rotor{position:relative;width:clamp(8rem,17vw,15rem);aspect-ratio:273/199;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-22deg);animation:glass-symbol-spin 9s linear infinite;animation-play-state:paused}
-.glass-logo-stage[data-logo-visible=true] .glass-logo-rotor{animation-play-state:running}
-.glass-logo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:visible;filter:brightness(.73) saturate(1.3) drop-shadow(0 0 1px #82baff)}
-.glass-logo-face{filter:drop-shadow(0 0 5px #8cc8ff) drop-shadow(0 0 17px #2575ff9c);animation:glass-symbol-electric 4.5s ease-in-out infinite;animation-play-state:paused}
-.glass-logo-stage[data-logo-visible=true] .glass-logo-face{animation-play-state:running}
-@keyframes glass-symbol-spin{from{transform:rotateX(-8deg) rotateY(-22deg)}to{transform:rotateX(-8deg) rotateY(338deg)}}
-@keyframes glass-symbol-electric{0%,100%{filter:drop-shadow(0 0 4px #91d0ff) drop-shadow(0 0 14px #2877ff99)}50%{filter:drop-shadow(0 0 7px #b5e4ff) drop-shadow(0 0 22px #246cffb3)}}
 .immersion-content{position:relative}
-.digital-immersion .featured-showcase{border-top:0}
+
 .digital-immersion .featured-showcase::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#326aff25,transparent 64%);opacity:var(--zoom-glow);pointer-events:none}
 .digital-immersion .featured-showcase .hero-visual{transform-origin:center 48%}
 .digital-immersion[data-motion-ready=true] .featured-showcase .hero-visual{transform:perspective(1200px) translateY(var(--zoom-lift)) scale(var(--zoom-scale)) rotateX(var(--zoom-tilt));will-change:transform}
 .digital-immersion[data-motion-ready=true] .featured-showcase .hero-device.lead{animation:none;transform:rotateY(-10deg) rotateX(6deg) rotateZ(-2deg)}
-@media(max-width:690px){.glass-logo-stage{height:12rem}.glass-logo-rotor{width:clamp(8rem,41vw,11rem)}}
-@media(prefers-reduced-motion:reduce){.glass-logo-rotor{animation:none!important;transform:rotateX(0) rotateY(0)}.glass-logo-face{animation:none!important}.digital-immersion .featured-showcase .hero-visual{transform:none!important;transition:none!important;will-change:auto}.digital-immersion .featured-showcase .hero-device.lead{animation:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.digital-immersion .featured-showcase .hero-visual{transform:none!important;transition:none!important;will-change:auto}.digital-immersion .featured-showcase .hero-device.lead{animation:none;transform:none}}
