@@ -379,15 +379,12 @@ html[lang=en-GB] .hero-stacked .hero-copy h1{font-size:clamp(2.8rem,8.1vw,7rem)}
 .hero-type-title[data-phase=initial] .hero-type-cursor{visibility:hidden}
 @keyframes hero-type-blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-stacked .hero-type-lines::after{content:"";position:absolute;left:23%;right:23%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#448bff,#d2f4ff,#448bff,transparent);box-shadow:0 0 9px #5aaaff,0 0 20px #2962ff;border-radius:50%}
-.hero-type-pause{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:1.85rem;height:1.85rem;min-width:24px;min-height:24px;background:#0d162a75;color:#9eb8e1;border:1px solid #86aaff30;border-radius:50%;font:600 .65rem/1 var(--body)}
-.hero-type-pause:hover,.hero-type-pause:focus-visible{color:white;background:#263e69}
 @media(max-width:690px){
  .hero-stacked .hero-type-lines{gap:.24em}
  .hero-stacked .hero-type-primary{font-size:clamp(1.25rem,5.9vw,2.25rem)}
  .hero-stacked .hero-type-secondary{font-size:clamp(2.15rem,10vw,4rem);line-height:1.18;letter-spacing:-.045em}
- .hero-type-pause{width:1.5rem;height:1.5rem;font-size:.6rem}
 }
-@media(prefers-reduced-motion:reduce){.hero-type-secondary .hero-type-text{animation:none!important}.hero-type-cursor,.hero-type-pause{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-type-secondary .hero-type-text{animation:none!important}.hero-type-cursor{display:none}}
 
 /* Refine headline proportions only, inspired by the provided reference.
    Keep the existing paired typewriter, blue gradient, and reserved height. */

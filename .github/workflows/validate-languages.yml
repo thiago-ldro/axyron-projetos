@@ -86,20 +86,16 @@ jobs:
                 assert.equal(await first.innerText(),'Não criamos apenas sites.');
                 assert.equal(await second.innerText(),'Criamos experiências digitais.');
                 const height=await title.evaluate(e=>e.getBoundingClientRect().height);
-                await page.waitForFunction(()=>document.querySelector('.hero-type-title[data-pair="1"][data-phase="hold"]'),{},{timeout:15000});
+                await page.waitForFunction(()=>document.querySelector('.hero-type-title[data-pair="1"][data-phase="hold"]'),{},{timeout:20000});
                 assert.equal(await first.innerText(),'Não apenas automatizamos.');
                 assert.equal(await second.innerText(),'Transformamos operações.');
                 assert.ok(Math.abs(await title.evaluate(e=>e.getBoundingClientRect().height)-height)<1);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
                 assert.ok(await second.evaluate(e=>getComputedStyle(e).backgroundImage.includes('linear-gradient')));
-                await page.locator('.hero-type-pause').click();
-                const pausedFirst=await first.innerText(),pausedSecond=await second.innerText();
-                await page.waitForTimeout(3800);
-                assert.equal(await first.innerText(),pausedFirst);
-                assert.equal(await second.innerText(),pausedSecond);
+                assert.equal(await page.locator('.hero-type-pause').count(),0);
                 await page.emulateMedia({reducedMotion:'reduce'});
                 await page.waitForFunction(()=>document.querySelector('.hero-type-secondary .hero-type-text')?.textContent==='Criamos experiências digitais.');
-                console.log('PASS paired typewriter, gradient, stable height, pause and reduced motion',width);
+                console.log('PASS paired typewriter, gradient, stable height, no pause button and reduced motion',width);
                 await page.close();
               }
               for(const country of ['BR','GB','ES']){

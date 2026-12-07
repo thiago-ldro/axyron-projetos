@@ -48,7 +48,7 @@ export function TypewriterTitle({locale}:{locale:Locale}){
   observer.observe(row);
   return()=>observer.disconnect();
  },[locale]);
- const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[tabVisible,setTabVisible]=useState(true),[paused,setPaused]=useState(false);
+ const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[tabVisible,setTabVisible]=useState(true);
  const [frame,setFrame]=useState<Frame>({index:0,first:size(pairs[0][0]),second:size(pairs[0][1]),phase:'initial'});
  useEffect(()=>{
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,8 +61,8 @@ export function TypewriterTitle({locale}:{locale:Locale}){
   return()=>{observer.disconnect();media.removeEventListener('change',updateMotion);document.removeEventListener('visibilitychange',updateTab);};
  },[]);
  useEffect(()=>{
-  if(!visible||!tabVisible||paused||reduced)return;
-  const delay=frame.phase==='initial'?180:frame.phase==='hold'?3500:frame.phase==='gap'?240:frame.phase.startsWith('erase')?24:frame.phase==='type-first'?38:46;
+  if(!visible||!tabVisible||reduced)return;
+  const delay=frame.phase==='initial'?180:frame.phase==='hold'?3500:frame.phase==='gap'?240:frame.phase.startsWith('erase')?32:frame.phase==='type-first'?54:64;
   const timer=window.setTimeout(()=>setFrame(f=>{
    const a=size(pairs[f.index][0]),b=size(pairs[f.index][1]);
    switch(f.phase){
@@ -76,14 +76,12 @@ export function TypewriterTitle({locale}:{locale:Locale}){
    }
   }),delay);
   return()=>window.clearTimeout(timer);
- },[frame,visible,tabVisible,paused,reduced,pairs]);
+ },[frame,visible,tabVisible,reduced,pairs]);
  const pair=reduced?pairs[0]:pairs[frame.index];
  const shown=reduced?pair:([Array.from(pair[0]).slice(0,frame.first).join(''),Array.from(pair[1]).slice(0,frame.second).join('')] as const);
  const phase=reduced?'hold':frame.phase;
  const cursorFirst=phase==='type-first'||phase==='erase-first'||phase==='gap';
- const label=locale==='pt-BR'?(paused?'Retomar animação do título':'Pausar animação do título'):locale==='en-GB'?(paused?'Resume headline animation':'Pause headline animation'):(paused?'Reanudar animación del título':'Pausar animación del título');
- function toggle(){if(!paused){setFrame(f=>({...f,first:size(pairs[f.index][0]),second:size(pairs[f.index][1]),phase:'hold'}));}setPaused(v=>!v);}
- return <div className="hero-type-title" ref={root} data-paused={paused||reduced||!visible||!tabVisible} data-phase={phase} data-pair={reduced?0:frame.index}>
+ return <div className="hero-type-title" ref={root} data-paused={reduced||!visible||!tabVisible} data-phase={phase} data-pair={reduced?0:frame.index}>
   <h1 aria-label={pairs[0].join(' ')}>
    <span className="hero-type-lines" aria-hidden="true">
     {([0,1] as const).map(line=><span key={line} className={'hero-type-row '+(line===0?'hero-type-primary':'hero-type-secondary')}>
@@ -92,6 +90,5 @@ export function TypewriterTitle({locale}:{locale:Locale}){
     </span>)}
    </span>
   </h1>
-  {!reduced&&<button className="hero-type-pause" type="button" aria-label={label} title={label} aria-pressed={paused} onClick={toggle}>{paused?'▶':'Ⅱ'}</button>}
  </div>;
 }
